@@ -1,0 +1,1 @@
+Limiting mean bounds (floating-point evaluation): 1.11137740 to 1.11214131

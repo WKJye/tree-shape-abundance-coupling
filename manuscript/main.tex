@@ -1,0 +1,91 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Hd}{d_{\mathrm H}}
+\newcommand{\Jopt}{J_{\mathrm{opt}}}
+\DeclareMathOperator{\Leb}{Leb}
+\raggedbottom
+\hypersetup{pdftitle={Coupling Leaf Abundance to Random Tree Shape: Attainable Laws and Changes of Scale},pdfauthor={KJye Wang},pdfsubject={Preprint --- Version 0.1}}
+\makeatletter
+\let\preprintsetauthors\@setauthors
+\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\preprintsetauthors\endgroup}
+\makeatother
+\title[Tree shape and leaf abundance]{Coupling Leaf Abundance to Random Tree Shape:\\ Attainable Laws and Changes of Scale}
+\author{KJye Wang}
+\date{Preprint --- Version 0.1}
+\begin{document}
+\begin{abstract}
+For a full binary tree whose leaves carry a probability distribution, the universal balance index is leaf entropy in bits divided by weighted mean depth. We characterize the joint limits of entropy and the entire abundance-weighted depth distribution when the tree has the uniform or Yule law and abundances may depend on its shape. A uniform tree permits every measure on its limiting height interval at every entropy fraction. A Yule tree imposes a strict entropy envelope determined by its depth profile. A cap on individual abundance distinguishes these models further. On uniform trees, sparse sampling near the root produces an explicit hyperbolic-secant law and the optimal capped score has a Brownian functional limit. On Yule trees, exponential depth tilts at both critical parameters give a nonzero limit after scaling the score by the square root of the logarithm of the leaf count. We also describe the effects of branch inheritance, growth-biased sampling and concentration near the deepest leaves.
+\end{abstract}
+\maketitle
+\section{The joint problem}
+A full binary tree with unit edges and $n\ge2$ leaves carries positive masses
+$p_i$ on its leaves, with $\sum p_i=1$ and zero internal mass. Write $d_i$ for
+root-to-leaf distance. Throughout, $\log$ is natural and
+\[
+ S=-\sum p_i\log p_i,\quad L=\sum p_i d_i,\quad
+ J=J^1=\frac{S}{L\log 2},\quad h=S/\log n .
+\]
+The indicator developed by Lemant, Le Sueur, Manojlovi\'c and Noble
+\cite{lemant} averages local balance with subtree weights. On a binary tree,
+the chain rule decomposes $S$ into the conditional binary entropies at the
+splits times their incoming masses. Each unit of leaf mass traverses $d_i$
+splits, so their total incoming mass is $L$. This proves the displayed
+identity. Kraft's equality gives $\sum 2^{-d_i}=1$ and
+$L\log2-S=D(p\Vert(2^{-d_i})_i)$. In particular $0<J\le1$, with equality
+precisely at $p_i=2^{-d_i}$.
+Manojlovi\'c and coauthors \cite{manoj} investigated expectations under
+equal weights and their reciprocal-path-length approximation.
+Schubr \cite{schubr} subsequently gave the sharp uniform-model Jensen gap
+and convergence of all inverse moments of normalized external path length.
+Those equal-weight results concern a prescribed placement. Here the
+marginal law of the topology is fixed while the masses may depend on the
+whole realized tree, with optional extra randomization.
+
+Under PDA the unordered leaf-labelled full binary tree is uniform.
+Independently order the two children at each vertex; the unlabelled plane
+shape is uniform on the $C_{n-1}=n^{-1}\binom{2n-2}{n-1}$ Catalan trees.
+Under Yule, split a uniformly chosen living leaf at each step. The
+depth scale of a typical leaf is $\sqrt n$ in the first model and $\log n$
+in the second. We first determine which laws can be attained at these scales.
+We then study the new scales exposed by bounds on individual masses, sampled
+ranks and Gibbs weighting. Results for the Brownian continuum random tree
+(CRT), the Yule profile martingale, critical branching random walks and
+Catalan leaf growth are used with their original normalizations below.
+\input{sections/attainability}
+\input{sections/root}
+\input{sections/yule}
+\input{sections/top}
+\input{sections/inheritance}
+\section{Scope and reproducibility}
+The feasible regions retain weighted depths, entropy and the score. Distinct
+allocation patterns within a level can have identical values of all three.
+At the two critical Yule tilts our fluctuation statement uses the observed
+mean depth for centering. The fluctuation law after subtraction of the
+deterministic leading term alone remains open. Likewise, an explicit
+density for the CRT average under leaf-growth measure and a rate of strong
+approximation for the continuum-tilt correction remain undetermined.
+
+The accompanying repository contains the proof-to-source map, the original
+scoped derivations and seven finite verification programs. These enumerate
+small trees, evaluate recursions and compare independently computed
+statistics. The asymptotic proofs here are mathematical arguments using the
+cited limit theorems. There is no end-to-end Lean formalization of these
+shape-dependent limits. AI tools assisted the project with proof exploration,
+programming, preparation of the English exposition and checks. Independent
+specialist review has not been recorded.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

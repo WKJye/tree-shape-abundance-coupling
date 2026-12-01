@@ -1,0 +1,146 @@
+# PDA 树上深度与丰度相关时的联合极限
+
+在有 $n$ 片叶的 PDA 满二叉树上，只有叶带正权。随机给两个孩子排序后，用均匀平面 Catalan 树即可计算所有不依赖此排序的量。叶深 $d_i$ 从根起按边数计，相对丰度 $p_i$ 归一化到总和 1。记
+$$
+ L_n=\sum_i p_i d_i,\qquad S_n=-\sum_i p_i\ln p_i,\qquad J_n=\frac{S_n}{(\ln2)L_n}.
+$$
+最后一个等式由二叉树上各分叉的条件熵沿树求和得到。本文用自然对数表示叶熵 $S_n$，以比特为单位时除以 $\ln2$。[Lemant 等的指标](https://pmc.ncbi.nlm.nih.gov/articles/PMC9773123/) · [E05 的加权恒等式与模型](../E05/异质叶权的极限与逆矩.md)
+
+## 1　深度按树的自然尺度影响丰度
+
+令 $x_i=d_i/\sqrt n$，$\beta$ 为深度偏好参数。最简单的模型是 $p_i\propto e^{\beta x_i}$。正 $\beta$ 偏向深叶，负 $\beta$ 偏向浅叶。下列定理还允许给定树后丰度本身有随机性。
+
+给定树，在各叶独立取乘子 $a\le W_i\le b$，其中 $0<a\le b<\infty$ 为固定常数。在深度 $x_i=x$ 处设条件矩为 $u(x)=E(W_i\mid T_n)$、$v(x)=E(W_i\ln W_i\mid T_n)$，假定 $u,v$ 是同一对连续函数。对所有参数使用同一组乘子，并置
+$$
+ p_{i,\beta}=\frac{W_i e^{\beta x_i}}{\sum_j W_j e^{\beta x_j}}.
+$$
+
+**定理 1（丰度测度、加权深度、熵和分数的联合极限）。** 在同一条标准单位布朗游程 $e$ 上设 $h(t)=\sqrt8\,e(t)$。积分均按 $[0,1]$ 上的均匀时间。定义
+$$
+ Z_\beta=\int u(h)e^{\beta h},\qquad
+ m_\beta=\frac{\int h\,u(h)e^{\beta h}}{Z_\beta},\qquad
+ D_\beta=\beta m_\beta+\frac{\int v(h)e^{\beta h}}{Z_\beta}-\ln Z_\beta.
+$$
+把叶从左到右依次编号，$\nu_{n,\beta}=\sum_i p_{i,\beta}\delta_{i/n}$。对每个固定紧参数区间 $K$，有联合弱收敛
+$$
+ \left(h_n,\nu_{n,\beta},\frac{L_n(\beta)}{\sqrt n},
+    \ln n-S_n(\beta),\frac{\sqrt n\,J_n(\beta)}{\log_2 n}\right)
+ \ \Longrightarrow\
+ \left(h,\ \frac{u(h(t))e^{\beta h(t)}}{Z_\beta}\,dt,\
+      m_\beta,\ D_\beta,\ \frac1{m_\beta}\right).
+$$
+其中 $h_n$ 是缩放叶深曲线，曲线采用一致范数、测度采用弱拓扑，各个依赖参数的分量在 $K$ 上一并收敛。特别地，树的形状、高丰度落在何处以及熵亏损的相关性都保留在同一条游程上。固定参数也可换成依赖树的 $\beta_n$，只要 $(h_n,\beta_n)\Rightarrow(h,\beta)$ 且 $\beta_n\in K$，再取上式过程在该参数处的值。这里极限参数可以与 $h$ 相关。
+
+**证明。** 条件子代数取 $0,2$ 各半、总点数 $2n-1$ 的 Galton–Watson 树，其轮廓除以 $\sqrt{2n-1}$ 后趋于 $2e$。深度优先次序中第 $i$ 片叶的首次访问时刻归一化后与 $i/n$ 之差一致为 $O((1+\mathrm{height}(T_n))/n)$，详见 E05 的栈计数。树高为 $O_P(\sqrt n)$，故线性插值得到 $h_n\Rightarrow h$，在 $t=0$ 用第一叶高度延拓。[Aldous，定理 23](https://www.stat.berkeley.edu/~aldous/Papers/CRT3.pdf) · [E05 叶序换时证明](../E05/异质叶权的极限与逆矩.md)
+
+设 $M_n=\max x_i$。在 $M_n\le R$ 的事件上，对任一固定连续测试函数 $g(t)$，考虑经验和 $n^{-1}\sum_i g(i/n)e^{\beta x_i}W_i$。给定树，其与条件均值之差的方差至多为 $C(K,R,g)/n$。把 $W_i$ 改成 $x_iW_i$ 或 $W_i\ln W_i$ 同样成立。对有限参数网格使用切比雪夫不等式，再利用这些经验和及其条件均值在 $\beta$ 上共同的 Lipschitz 界，可得到 $K$ 上误差一致为 $o_P(1)$。由于 $M_n$ 紧，可令 $R\to\infty$。同样的证明对 $[0,1]$ 上有界 1-Lipschitz 的 $g$ 同时有效，因为该函数类在一致范数下有有限精度的有限网。由曲线收敛和黎曼求和，条件均值的极限即将 $W_i$ 或 $W_i\ln W_i$ 换成 $u(h)$ 或 $v(h)$ 后的积分。
+
+记 $Z_{n,\beta}=n^{-1}\sum W_i e^{\beta x_i}$，$m_{n,\beta}=\sum p_{i,\beta}x_i$。直接展开对数有
+$$
+ \ln n-S_n=\beta m_{n,\beta}
+ +\frac{n^{-1}\sum_i e^{\beta x_i}W_i\ln W_i}{Z_{n,\beta}}-\ln Z_{n,\beta},
+ \qquad
+ \frac{\sqrt n J_n}{\log_2n}=\frac{1-(\ln n-S_n)/\ln n}{m_{n,\beta}}.
+$$
+由于 $u\ge a$ 且 $h$ 在 $(0,1)$ 内严格为正，极限分母对每条游程在 $K$ 上有严格正下界，连续映射即给出结论。上面的网格证明将随机误差换成仅依赖树的函数，也给出随机参数所需的联合收敛。∎
+
+**一个可分辨的次阶量。** 同样的恒等式直接给出
+$$
+ \ln n\left(\frac{\sqrt n J_n}{\log_2n}-\frac{1}{m_{n,\beta}}\right)
+ \ \Rightarrow\ -\frac{D_\beta}{m_\beta}.
+$$
+这里扣除的是同一有限树的实际平均深度倒数。若要改为直接扣除布朗游程极限 $1/m_\beta$，还需要有限树到游程的相应逼近速度。
+
+**矩收敛。** 对任意 $s>0$，$\sup_{\beta\in K}m_{n,\beta}^{-1}$ 的 $s$ 次矩一致有界。令 $A_n=n^{-1}\sum_i x_i$、$B=\sup_{\beta\in K}|\beta|$，逐叶比较给出
+$$
+ m_{n,\beta}\ \ge\ (a/b)e^{-BM_n}A_n.
+$$
+第 03 篇已由树宽界推出 $\sup_n E A_n^{-r}<\infty$ 对每个 $r>0$ 成立。树高亚高斯上尾还给出对每个固定 $c>0$，$\sup_n E e^{cM_n}<\infty$。柯西–施瓦茨不等式遂给出一致矩界。另有 $m_{n,\beta}\le M_n$、$0\le \ln n-S_n\le\ln(b/a)+BM_n$。故上述三个实值主分量及次阶量在任意有限组参数处的绝对值的任意非负实数阶混合矩、以及通常的非负整数阶混合矩均收敛，且 $\sqrt n/L_n$ 的所有正阶矩也收敛到 $E[m_\beta^{-s}]$（这里 $s$ 为所取幂次）。[树高和树宽的亚高斯界](https://arxiv.org/abs/1011.4121) · [第 03 篇的逆矩证明](../证明/03_逆矩与Airy极限.md)
+
+## 2　深度偏好怎样改变极限
+
+若 $W_i\equiv1$，写 $F(\beta)=\ln\int e^{\beta h}$。此时 $m_\beta=F'(\beta)$、$D_\beta=\beta F'(\beta)-F(\beta)$。若 $W_i$ 独立同分布且与树独立、仍满足上述有界假设，加权深度首阶极限相同，但熵亏损还需加上常数 $E(W\ln W)/EW-\ln EW$。条件平均丰度依赖深度时，$u(h)$ 则直接改变加权深度极限。
+
+对于定理 1 的一般 $u$，$dm_\beta/d\beta$ 等于 $h(t)$ 在密度 $u(h)e^{\beta h}/Z_\beta$ 下的方差。布朗游程非恒定，且密度为正，故该导数几乎必然严格为正。于是 $1/m_\beta$ 对同一条游程的 $\beta$ 严格递减。即便在无乘子时 $\max_i p_{i,\beta}\le e^{BM_n}/n\to0$ 依概率，$\beta>0$ 的得分极限仍几乎必然小于 $\beta=0$ 时的倒数游程面积，两者的期望也严格有序。由此，E05 可交换摆放下的「分散丰度恢复等权极限」不能推广到仅假定各叶占比消失的模型。
+
+## 3　固定每一层的丰度倍率
+
+若 $p_i(z)=z^{d_i}/P_n(z)$，$P_n(z)=\sum_i z^{d_i}$，且 $z>0$ 固定，那么每多一层都产生同一倍率。上一节的 $e^{\beta/\sqrt n}$ 对应趋近于 $1$ 的倍率。这里记 $H_n^{\max}$ 为树高。
+
+**定理 2（浅层和高层的不同尺度）。**
+
+1. 若 $0<z<1$，取临界二叉 Kesten 树 $T^*$，其唯一无限主干上每个点还有一棵独立的普通临界二叉 Galton–Watson 侧树。令 $N_j^*$ 为深度 $j$ 的叶数，$P_*(z)=\sum_{j\ge1}N_j^*z^j$，$L_*(z)=zP_*'(z)/P_*(z)$。则
+   $$
+   (P_n(z),L_n(z),S_n(z),J_n(z))\Rightarrow
+   \left(P_*,L_*,\ln P_*-L_*\ln z,\frac{\ln P_*-L_*\ln z}{(\ln2)L_*}\right).
+   $$
+   极限分数严格为正。$z=1/2$ 时每一棵有限树和极限树都恰有 $J=1$。其他固定 $z\in(0,1)$ 的极限分数几乎必然严格小于 1。
+2. 若 $z=1$，$S_n=\ln n$，恢复第 1 节 $\beta=0$ 的游程面积极限。
+3. 若 $z>1$，则
+   $$
+   \left(\frac{\ln P_n(z)}{\sqrt n},\frac{L_n(z)}{\sqrt n},
+       \frac{\sqrt n}{L_n(z)},J_n(z)\right)
+   \Rightarrow\left((\ln z)\max h,\ \max h,\ 1/\max h,\ 0\right).
+   $$
+   $\sqrt n/L_n$ 的每个固定正阶矩均收敛。树顶叶熵与树高的联合分布及其在更细尺度上给出的分数极限见[固定深叶倍率的后续定理](PDA固定深叶倍率的极限分布.md)。
+
+**浅层证明。** 临界 Galton–Watson 树在给定总点数 $2n-1$ 时局部趋于 $T^*$。故每个固定截断层以下的叶数联合收敛，只须多看一层即可判明最末层哪些为叶。[Janson，定理 7.1](https://arxiv.org/abs/1112.0510)
+
+令 $N_{n,j}$ 为有限树在深度 $j$ 的叶数。设 $m=n-1$。按 E05 的单标记叶计数，当 $1\le j\le m$，
+$$
+ E N_{n,j}=\frac{n j}{2m-j}
+    \frac{2^j\binom{2m-j}{m}}{\binom{2m}{m}}\le2j.
+$$
+末项二项式比连同 $2^j$ 是 $\prod_{\ell=0}^{j-1}2(m-\ell)/(2m-\ell)\le1$。因此 $\sum_{j>k} j^a N_{n,j}z^j$ 的期望最多 $2\sum_{j>k}j^{a+1}z^j\to0$，可取 $a=0,1$。在 Kesten 树，一棵普通侧树在其相对深度 $i$ 处的期望叶数为 $1/2$，因为临界后代平均数为 1。沿主干每层恰附着一棵侧树，给出 $EN_j^*=j/2$，同样可截尾。总权 $P_*>0$ 且有限，归一化及取比值得到第一项联合极限。顺便得到 $E P_*(z)=z/[2(1-z)^2]$。[E05 标记叶公式 (2)](../E05/异质叶权的极限与逆矩.md)
+
+极限树有无穷多枚叶。公平地沿二叉边向下走，始终沿着唯一主干的概率为零，因此 $\sum_{\ell}2^{-d_\ell}=1$。一般而言对满二叉树，若 $q_\ell=2^{-d_\ell}$ 且 $\sum q_\ell=1$，便有 $D_{\rm KL}(p\|q)=(\ln2)L-S$。本情形的 $L_*,S_*$ 均有限，$J\le1$ 的等号必须满足 $p_\ell=q_\ell$。这些叶处于不同深度，故恰好 $z=1/2$ 满足。严格正的熵及有限正平均深度又保证极限分数为正。在 $z=1/2$ 时，$L_n$ 恰为已有的 Shao–Sokal $B_2$ 指数。该特例的 $E L_n=3(n-1)/(n+1)$ 与极限方差 $4/9$ 已在文献中算出。[Bienvenu、Cardona 与 Scornavacca，定理 3.9](https://www.normalesup.org/~bienvenu/articles/BienvenuJOMB2021.pdf)
+
+**高层证明。** 取 $z>1$。由于 $z^{H_n^{\max}}\le P_n(z)\le n z^{H_n^{\max}}$ 且 $S_n=\ln P_n-(\ln z)L_n\le\ln n$，有
+$$
+ 0\le H_n^{\max}-L_n(z)\le\frac{\ln n}{\ln z}.
+$$
+曲线极限给出 $H_n^{\max}/\sqrt n\Rightarrow\max h$。由 $S_n\le\ln n$ 再得 $J_n=O_P(\ln n/\sqrt n)$。指数偏向深叶时，$\sum_i p_i(z)d_i\ge n^{-1}\sum_i d_i$，这由同向排列的协方差非负得出。因此 $\sqrt n/L_n(z)$ 受 $A_n^{-1}$ 控制，其各阶矩一致可积。最大深度处的叶数已有专门的极限定理，使用全部近顶层来确定 $S_n(z)$ 还需要更多信息。[Bodini、Genitrini 与 Nurligareev，最深叶的计数](https://arxiv.org/abs/2605.12821)
+
+**近顶层的统一计数界。** 记 $A_n(k)$ 为深度至少 $H_n^{\max}-k$ 的叶数，$k\ge0$ 为整数。存在绝对常数 $C$ 使
+$$
+ \sup_{n\ge2}EA_n(k)\le C(k+1)^3.
+$$
+为证，选 $r\asymp(k+1)^2$，使均匀 $r$ 叶平面树有至少某个固定概率 $c>0$ 满足树高严格大于 $k$。树高的布朗极限保证充分大的 $k$ 可以如此选取，有限个小 $k$ 可增加常数处理。任取一个 $n$ 叶平面树、其一枚距最深层不超过 $k$ 的叶，及一个高度大于 $k$ 的 $r$ 叶平面树，把所选叶换成这棵 $r$ 叶树。所得树有 $n+r-1$ 枚叶，全部最深叶都在新接的子树中。从所得树的最左最深叶向上走，其具有恰好 $r$ 枚后代叶（计自身）的祖先唯一，因为沿路径叶数严格递增。故能唯一恢复这三个输入。记 $C_j$ 为第 $j$ 个 Catalan 数，注入给出
+$$
+ EA_n(k)\le\frac{C_{n+r-2}}{c\,C_{n-1}C_{r-1}}\le C' r^{3/2}.
+$$
+最后用 $C_j\asymp4^j/(j+1)^{3/2}$ 即可。该计数只借用了条件树高的粗尺度，与最大深度处的叶数极限定理独立。
+
+**固定倍率 $z>1$ 的精确量级。** 设 $N_{n,H-j}$ 是离顶端 $j$ 层的叶数（此段 $H=H_n^{\max}$），写 $U_n(z)=\sum_{j\ge0} N_{n,H-j}z^{-j}$。由上界，任意固定 $z>1$ 都有 $\sup_n E U_n(z)<\infty$。同样，$\sum_{j\ge0}j\,N_{n,H-j}z^{-j}$ 的期望一致有界。由 Jensen 不等式
+$$
+ S_n=2\sum_i p_i\ln(1/\sqrt{p_i})
+ \le2\ln\sum_i\sqrt{p_i}
+ =2\ln U_n(\sqrt z)-\ln U_n(z).
+$$
+最深叶至少有两个，具有同等最大权重，故 $p_i\le1/2$ 且 $S_n\ge\ln2$。从 $U_n(z)\ge2$ 得 $\sup_n E\exp(S_n/2)<\infty$。结合上面 $\sqrt n/L_n$ 的各阶矩及 $L_n/\sqrt n\le M_n$ 的树高界，得到
+$$
+ J_n(z)=\Theta_P(n^{-1/2}),\qquad
+ \sup_n E[(\sqrt n J_n(z))^s+(\sqrt n J_n(z))^{-s}]<\infty
+ \quad(s>0).
+$$
+这里 $\Theta_P$ 表示所给缩放与其倒数同时紧。此界还给出各固定阶矩的一致可积性。后续的[近顶层联合律](PDA固定深叶倍率的极限分布.md)确定了整列 $\sqrt n J_n(z)$ 的分布极限。
+
+**越来越强的深叶偏好。** 若 $z=z_n\to\infty$，最深叶数 $K_n=N_{n,H}$ 本身就足以刻画用树高归一化的得分。事实上
+$$
+ H-L_n=\frac{\sum_{j\ge1} jN_{n,H-j}z_n^{-j}}{U_n(z_n)},\qquad
+ S_n=\ln U_n(z_n)+(H-L_n)\ln z_n.
+$$
+对 $z_n\ge2$，近顶层计数界使 $E(H-L_n)=O(1/z_n)$、$E(U_n(z_n)-K_n)=O(1/z_n)$。又 $K_n\ge2$，因此 $E|S_n-\ln K_n|=O((1+\ln z_n)/z_n)$。由 $0\le HJ_n-S_n/\ln2=(H-L_n)J_n\le H-L_n$ 得 $H J_n-\log_2 K_n\to0$ 于平均绝对误差。现有深叶极限定理给出 $\Pr(K_n=2j)\to\kappa^{[j]}$，其中 $\sum_{j\ge1}\kappa^{[j]}=1$。于是
+$$
+ H_n^{\max}J_n(z_n)\ \Rightarrow\ \log_2(2K),\qquad
+ \Pr(K=j)=\kappa^{[j]},\ j\ge1.
+$$
+极限在 $1$ 处的原子约为 $0.7009$。此处使用实际树高作归一化，避免对极值高度与最深叶数的相关性作额外假设。[Bodini、Genitrini 与 Nurligareev，v2 的最深叶律](https://arxiv.org/abs/2605.12821v2)
+
+**有限树的精确单调性。** 取 $\theta=\ln z$、$\phi(\theta)=\ln P_n(e^\theta)$，则 $L_n=\phi'$、$\phi''=\operatorname{Var}_{p(z)}(d)$，且
+$$
+ \frac{dJ_n}{d\theta}=-\frac{\phi(\theta)\operatorname{Var}_{p(z)}(d)}{(\ln 2)L_n^2}.
+$$
+所有叶均位于同一层时 $J=1$ 恒定。否则 $P_n$ 严格递增且 $P_n(1/2)=1$，所以有限树的得分在 $z<1/2$ 严格递增、在 $z>1/2$ 严格递减。这与第 2 节针对 $z=e^{\beta/\sqrt n}$ 的极限排序相容。
+
+[有限 Catalan 树独立穷举复核](verify_pda_depth.py)核对标记叶计数、层级矩母函数恒等式、$B_2$ 均值和分数单调性。本文所用轮廓和局部树极限来自上述原始文献。

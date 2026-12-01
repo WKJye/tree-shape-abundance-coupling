@@ -1,0 +1,228 @@
+\section{The root scale of a uniform tree}
+Let $F_n(r)=\#\{i:d_i<r\}$, let $\bar d_n$ be the unweighted mean depth,
+and let $B$ denote four-dimensional standard Brownian motion. Set
+\[
+ V(t)=\tfrac18\int_0^t |B(s)|^2\,ds,\qquad
+ D=\int_0^\infty (1-V(t))_+\,dt.
+\]
+\begin{lemma}[Sparse root neighborhoods]\label{lem:root}
+For $b\to\infty$, $b=o(\sqrt n)$, the process $F_n(bt)/b^2$ converges
+on bounded time intervals to $V(t)$, jointly with
+$\bar d_n/\sqrt n\Rightarrow A$. The limits are independent and
+$\E\exp(-v V(t))=\sech^2(t\sqrt v/2)$.
+\end{lemma}
+\begin{proof}
+Truncate the tree at level $r=\lceil Tb\rceil$. With $f$ finished leaves
+and $s$ surviving vertices, the conditioned Galton--Watson truncation
+has density $\PP(S_s=n-f)/(s q_n)$ relative to the truncation of the
+infinite size-biased tree on $s>0$. Here
+$q_j=2\,4^{-j} C_{j-1}$ and $S_s$ sums $s$ independent leaf counts
+with law $q$. The forest generating function $(1-\sqrt{1-z})^s$ gives
+\[
+ \frac{\PP(S_s=j)}{s q_j}
+ =\frac{2j-1}{2j-s}\prod_{i=1}^{s-1}\frac{2(j-i)}{2j-i}.
+\]
+Under the size-biased tree the spine has one independent ordinary subtree
+born each generation. The mean generation size is $1+r$, giving
+$s=O_P(1+r)$ and $f=O_P((1+r)^2)$. The product tends to one since
+$s^2/n=o_P(1)$ and $q_{n-f}/q_n\to1$. The densities have integrals at
+most one, so their minima with one tend to one in mean; this proves total
+variation convergence, including the discarded extinction event.
+
+Off the spine the generation sizes satisfy $Y_0=0$ and
+$Y_{j+1}=1+2\operatorname{Bin}(Y_j,1/2)$. The diffusion limit for
+critical branching with immigration \cite{wei} gives
+$Y_{\lfloor bt\rfloor}/b\Rightarrow |B(t)|^2/4$ (unit immigration,
+unit offspring variance). Put $Z_j=1+Y_j$. The number of leaves in
+generation $j$ is $Z_j-Z_{j+1}/2$, so summation gives
+$F_n(r)=(\sum_{j<r} Z_j+1-Z_r)/2$ on the coupled truncation.
+This proves the functional limit. For its transform, the standard
+one-dimensional heat equation with quadratic killing, or direct
+differentiation of the Gaussian ansatz, gives
+$\E\exp[-(v/8)\int_0^t B_1(s)^2ds]=\cosh(t\sqrt v/2)^{-1/2}$;
+multiply four independent copies.
+
+Conditionally on the truncation, the boundary forest is conditioned on
+total $j=n-f$. Uniformly along sequences $s=o(\sqrt j)$, $S_{s-1}/j\to0$
+in probability by truncating the $q_i=O(i^{-3/2})$ tail at $j$.
+For $0<\delta<1/2$ the conditional probability of one component of
+size at least $(1-\delta)j$ is
+$s\,\E[q_{j-S_{s-1}}\ind_{\{S_{s-1}\le\delta j\}}]/\PP(S_s=j)\to1$.
+The largest component is uniform given its size. Other leaves contribute
+at most $o_P(n)$ times the tight scaled height to the sum of scaled
+depths; the root segment adds at most $r/\sqrt n$. Thus the conditional
+mean of every bounded continuous test of $\bar d_n/\sqrt n$ tends in
+probability to its expectation at $A$, proving independence.
+\end{proof}
+
+\begin{theorem}[Growth exponents]
+Under a cap $u_n$ with $-\log u_n/\log n\to\gamma$, the random feasible
+sets of $(\log(1+L)/\log n,h)$ converge in Hausdorff distance in probability to
+$\{(a,h):0\le a\le1/2,\ \gamma\le h\le2a\}$.
+For every $\delta>0$, simultaneously for all allocations,
+\[
+ S\le 2\log(1+L)+(1+\delta)\log[1+\log(1+L)]+O_P(1).
+\]
+In particular, $\max_i p_i\to0$ in probability implies $J\to0$ in every
+positive moment.
+\end{theorem}
+\begin{proof}
+Mark the path to one leaf. Ordered choices of spine direction and the
+Catalan forest series for the side trees give the expected level count
+$\E N_{n,j}=2^j[z^{n-1}]T(z)^j/C_{n-1}\le2j$,
+where $T=z+T^2$ (expand by Lagrange inversion).
+Give a leaf at depth $j$ reference weight
+$(1+j)^{-2}[1+\log(1+j)]^{-1-\delta}$. Its summed weights have bounded
+expectation. Relative entropy and Jensen's inequality give the displayed
+bound with an additive random constant bounded in mean. Together with the
+cap and tight height this proves necessity. A vanishing maximum mass
+forces $L\to\infty$ since only finitely many leaves fit at any fixed
+depth. This proves the assertion about $J$.
+
+For $a<1/2$ let $k=\max(\lceil n^h\rceil,\lceil1/u_n\rceil,\lceil\log n\rceil)$
+and $r=(\log n)\max(n^a,\sqrt k)$. Then $k=o(r^2)$ and $r=o(\sqrt n)$.
+By Lemma~\ref{lem:root} the shell $[r/(\log n)^2,r)$ contains at
+least $k$ leaves with probability tending to one: the inner count has
+expectation $O((1+r/(\log n)^2)^2)$ and $V(1)>0$.
+Sharing mass equally among $k$ shell leaves gives the required exponents;
+an $n^{-2}$ uniform mixture restores positivity. For $a=1/2$, use the
+deepest $k$ leaves if $h<1$ (their normalized depths tend to $M$),
+or use uniform mass if $h=1$. A finite net of the compact triangle gives
+the Hausdorff assertion.
+\end{proof}
+
+\begin{theorem}[Optimal capped score]\label{th:cap}
+Let $k=1/u_n\to\infty$, $k\le n$, possibly nonintegral. Write
+$L_{\min}=\inf L$ and $\Jopt=\sup J$ under the cap. If $k=o(n)$ then
+\[
+ (L_{\min}/\sqrt k,\ \sqrt k\,\Jopt/\log_2 k,\ \bar d_n/\sqrt n)
+ \ \Rightarrow\ (D,D^{-1},A),\qquad D\perp A.
+\]
+If $k/n\to\alpha>0$, replace both $\sqrt k$ normalizations by $\sqrt n$
+and $D$ by $\alpha^{-1}\int_0^\alpha Q(t)\,dt$, using the same excursion
+as $A$. All fixed positive moments of the normalized score and of the
+reciprocal normalized minimum depth converge.
+\end{theorem}
+\begin{proof}
+Fill leaves from shallowest upwards, with $\lfloor k\rfloor$ masses $1/k$
+and a fractional remainder. A transfer towards a shallower unfilled leaf
+can only reduce $L$, so this attains the minimum on the closed simplex.
+For $b=\sqrt k$ one has
+$L_{\min}/b=\int_0^\infty(1-F_n(bt)/k)_+dt$.
+On $[0,T]$ monotone integration and Lemma~\ref{lem:root} give convergence;
+a remaining tail requires $F_n(bT)<k$. Its limiting upper probability is
+at most $\PP(V(T)\le1)\to0$, since $V(T)\overset d=T^2 V(1)>0$.
+For dense caps use the exact empirical quantile formula
+$(n/k)\int_0^{k/n} Q_n$ for $L_{\min}/\sqrt n$.
+The filling entropy is at least $\log k$. Conversely, with
+$Z=\sum_i e^{-d_i/b}$, relative entropy gives $S\le L/b+\log Z$ and
+$\E Z\le Ck$ by the level bound. Hence
+\[
+ \log k\le\Jopt L_{\min}\log2\le
+ \log k+L_{\min}/b+\log^+(Z/k).
+\]
+For dense caps $\log n/\log k\to1$ also suffices. The filling rule is
+within relative $O_P(1/\log k)$ of optimal on every sequence. For the exact
+optimizer, the continuous strictly decreasing function
+$\max_p(S-tL)$ has a unique zero $t$. Strict concavity and the multiplier
+equations yield $p_i=\min(1/k,c e^{-t d_i})$ with normalizing $c$.
+The closed and positive simplices give the same extrema by mixing.
+
+For moment transfer we record the finite sampling bound. For $j$ fixed let
+$R_{n,j}$ be the number of edges in the union of paths to $j$ distinct
+uniform leaves. Then $\PP(R_{n,j}\le x\sqrt n)\le C_j x^{2j}$ and
+$R_{n,j}/\sqrt n\Rightarrow R_j$ with $R_j^2/4\sim\operatorname{Gamma}(j,1)$.
+The CRT radial law is \cite{aldous}; the discrete count comes from the
+fixed marked skeleton with $2j-1$ slots for unary vertices: for $v$ such
+vertices, it contributes
+$C_{j-1}\binom{v+2j-2}{2j-2}2^v[z^{n-j}]T(z)^v/
+(\binom{n}{j}C_{n-1})$, with $R_{n,j}=v+2j-2$.
+Lagrange inversion and the central binomial bound give
+$O_j((v+1)^{2j-1}/n^j)$, including the bounded exceptional cases.
+Writing $F$ for the number of leaves up to depth $r$, sampling without
+replacement thus gives $\E(F)_j\le C_j r^{2j}$. If $L_{\min}\le xb$,
+at least $k/2$ leaves lie up to $2xb$, whence
+$\PP(L_{\min}/b\le x)\le C'_j x^{2j}$ for $k$ sufficiently large.
+Integration yields every inverse moment uniformly. The entropy bound
+above and the exponential tail of $\log^+(Z/k)$ give uniform
+integrability of the scores by H\"older's inequality.
+\end{proof}
+
+\subsection{Selecting abundant leaves by sampled rank}
+For $m$ uniform candidates sampled without replacement, write their sorted
+depths as $D_{(i)}$. For fixed $m$, put $1-\epsilon_n$ mass in shares
+$a_i\ge0$, $\sum_{i=1}^b a_i=1$, $a_b>0$, on ranks $1,\ldots,b$, and let
+the remaining $\epsilon_n\to0$ be arbitrary. Then
+$L/\sqrt n\Rightarrow W=\sum_{i=1}^b a_i X_{(i)}$ where the $X_{(i)}$
+sort $X(U_1),\dots,X(U_m)$ at independent uniform times.
+The inverse moments of $\sqrt n/L$ converge finitely exactly for orders
+$r<2b$, and diverge for $r\ge2b$. Indeed the residual contribution is
+bounded by $\epsilon_n$ times the height. A union bound over $b$-subsets
+and the marked-path bound give $\PP(D_{(b)}\le x\sqrt n)\le Cx^{2b}$.
+Conversely $R_b\le x$ for the first $b$ sampled leaves forces $W\le x$,
+and its probability has exact order $x^{2b}$. If $m\to\infty$ and the
+deepest candidate receives $1-\epsilon_n$, fixed sample maxima squeeze the
+scaled depth up to $M$; choosing $b$ arbitrarily large gives all inverse
+moments.
+
+More precisely, let $V_b$ be the weighted sum of the sorted depths of a
+specified $b$-subset in its reduced CRT, after division by its total
+length. The edge proportions conditional on shape and total length are
+uniform on the $(2b-2)$-simplex \cite{aldous}, independently of the total.
+Also $V_b\ge a_b/b$, since the largest path length is at least $R_b/b$.
+Consequently
+\[
+ \PP(W\le x)\sim\binom mb\,\frac{\E V_b^{-2b}}{4^b b!}\,x^{2b}.
+\]
+Indeed the event is the union over $b$-subsets (the smallest $b$
+coordinates minimize each nonnegative weighted sum of sorted depths).
+Intersections for distinct subsets require $b+1$ paths of depth at
+most $x/a_b$ and have probability $O(x^{2b+2})$.
+If $n\epsilon_n=O(1)$, the corresponding finite-tree critical moment is
+$\E(\sqrt n/L)^{2b}=\Theta(\log n)$, and for $r>2b$ its order is
+$n^{r/2-b}$. For the upper bound integrate the finite small-ball estimate
+down to $1/\sqrt n$. For the reverse bound use $L\le R_{n,b}+O(1)$ on
+the first $b$ sampled paths. At $1\le v\le c\sqrt n$ their exact forest
+count above is bounded below by a constant times $(v+1)^{2b-1}n^{-b}$:
+the binomial factor has this power after Stirling's formula and
+the product $\prod_{i<v}2(n-b-i)/(2(n-b)-i)$ is bounded below there.
+Summation gives a harmonic sum at criticality and the $v=1$ term suffices
+above it.
+
+\begin{theorem}[Sparse candidate crossover]
+Let $m\to\infty$, $m=o(n)$, $b=\sqrt{n/m}$. Give $1-\epsilon_n$ to the
+shallowest candidate and share $\epsilon_n\to0$ equally among the other
+$n-1$ leaves. Then $(D_{(1)}/b,\bar d_n/\sqrt n)\Rightarrow(W_1,A)$
+with independent limits and $\PP(W_1\ge t)=\sech^2(t/2)$.
+If $\epsilon_n\sqrt m\to v<\infty$, $b/L\Rightarrow(W_1+v A)^{-1}$.
+If $\epsilon_n\sqrt m\to\infty$, $\epsilon_n\sqrt n/L\Rightarrow1/A$.
+For $v=0$ the finite positive moment orders of the normalized reciprocal
+are $r<2$; for positive or infinite $v$ every positive moment converges.
+\end{theorem}
+\begin{proof}
+Condition on the root to level $tb$. With $F$ finished leaves,
+the sampled count is hypergeometric, and the conditional void probability
+differs by $o_P(1)$ from $\exp(-m F/n)$ because $F/b^2$ is tight and
+$m/n\to0$. Apply Lemma~\ref{lem:root}. The identity
+\[
+ L=(1-n\epsilon_n/(n-1))D_{(1)}+
+       (n\epsilon_n/(n-1))\bar d_n
+\]
+gives the three cases. A union bound over sampled leaves gives
+$\PP(D_{(1)}\le xb)\le Cx^2$; $\PP(W_1\le x)\sim x^2/4$ gives
+sharpness. For positive $v$, dominate the inverse using $\sqrt n/\bar d_n$
+and the uniform-mass width bound of Section~2.
+\end{proof}
+The same hypergeometric generating function conditional on $F$ gives
+the count at level $tb$ a limiting probability generating function
+$\sech^2(t\sqrt{1-z}/2)$. For the $j$th shallow rank retain
+the first $j$ coefficients for its survival function. The first nonzero
+term of its lower tail has order $t^{2j}$ by expanding $\sec^2$; the
+finite bound follows by selecting $j$ candidates as above. This changes
+the critical moment order to $2j$. If $m/n\to\theta>0$, the shallowest
+candidate stays at integer depth. Marking each finished leaf of the
+finite spine truncation independently with probability $\theta$ gives
+$\PP(D_{(1)}\ge r)\to\prod_{j=0}^{r-1}v_j$, with
+$v_0=1,\ v_{j+1}=(1-\theta+v_j^2)/2$, independently of $A$.
+The same residual-depth identity now has crossover $\epsilon_n\sqrt n$.
+For $\theta=1$ the survival probability is $2^{r+1-2^r}$.

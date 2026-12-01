@@ -1,0 +1,121 @@
+\section{Two mechanisms for assigning abundance}
+\subsection{Independent splitting along branches}
+Give every vertex an independent copy of $Q\in(0,1)$, independent of
+the ordered tree. Divide each incoming mass $\pi_v$ into proportions
+$Q_v,1-Q_v$. Write $H=S/\log2$ in this section,
+$\mu=\E h_2(Q)$, $\sigma^2=\operatorname{Var}h_2(Q)$ and
+$\alpha=2\E[Q(1-Q)]$, where $h_2$ is binary entropy in bits.
+
+\begin{theorem}[Branch inheritance]
+Under Yule growth, for the harmonic number $\mathcal H_{n-1}$,
+$(L-\mathcal H_{n-1},H-\mu L)\to(D,V)$ almost surely and in $L^2$,
+where the limits are centered, uncorrelated and have variances
+$1/\alpha-\pi^2/6$ and $\sigma^2/\alpha$. In particular
+$J\to\mu$ and $(\log n)(J-\mu)\to V$ almost surely.
+Under PDA, jointly $(L,H,J)\Rightarrow(L_*,H_*,H_*/L_*)$, where
+$L_*=\sum_{v\ {\rm internal}}\pi_v$ and
+$H_*=\sum_{v\ {\rm internal}}\pi_v h_2(Q_v)$ on the marked infinite spine
+tree. All positive moments converge; $\E L_*=3$, $\E H_*=3\mu$.
+If $\sigma^2>0$ the PDA limiting score is nondegenerate.
+\end{theorem}
+\begin{proof}
+The formulas summing incoming masses for depth and conditional entropies
+for entropy hold on every finite tree. Splitting a uniform leaf of mass
+$P$ gives martingale differences $P-1/n$ and $P(h_2(Q)-\mu)$ for the
+first two Yule statistics. They are orthogonal. With $s_n=\E\sum_i p_i^2$,
+$s_1=1$ and $s_{n+1}=(1-\alpha/n)s_n$, so
+$\sum s_n/n=1/\alpha$. Summing unconditional increment variances
+$s_n/n-1/n^2$ and $\sigma^2 s_n/n$ gives the result by martingale
+convergence. For PDA a particular address of length $j$ has occurrence
+probability $[z^n]T(z)^{j+1}/[z^n]T(z)$: the side trees of the path and
+its terminal subtree give $j+1$ components. The ratio is
+$(j+1)\prod_{i=1}^j(n-i)/(2n-1-i)\le(j+1)2^{-j}$ when $j<n$, and
+zero otherwise. As all preassigned masses sum to one in a complete layer,
+the expected mass of the surviving addresses obeys this same bound and
+tends to $(j+1)2^{-j}$ for fixed $j$. Since a layer mass is at most one,
+the $L^r$ norm of the summed layer tail is bounded by
+$\sum_{j>K}[(j+1)2^{-j}]^{1/r}$ for $r\ge1$. The entropy tail obeys the
+same bound. Apply root convergence to the finite truncations, then sum
+the expected layer masses to obtain 3. If $H_*/L_*$ were constant its
+value would be $\mu$. But the residuals $\pi_v(h_2(Q_v)-\mu)$ at
+different vertices are orthogonal and the root contributes $\sigma^2$
+to the variance of $H_*-\mu L_*$. The $L^2$ tail bound passes this
+contradiction to the limit.
+\end{proof}
+
+\subsection{The Catalan leaf-growth measure}
+Use the leaf-growth rule of Caraceni, Curien and Stephenson \cite{growth}.
+For a node whose child subtrees have $i,j$ leaves, $N=i+j$, its
+left-child transition probability can equivalently be written
+\[
+ C(i-1,j-1)=\frac{i^2}{N^2}+
+ \frac{ij((4i-3)N+1)}{(N-1)N^2(2N-1)} .
+\]
+Give a leaf the product of transition probabilities on its ancestral path.
+Write $\nu$ for the limiting growth measure on the Brownian excursion
+tree $\mathcal T$ (excursion scale one) and
+$Z=\sqrt8\int\operatorname{ht}(x)\,\nu(dx)$.
+\begin{proposition}
+For $\gamma_g=3(2-\sqrt3)$,
+$(h,L/\sqrt n,\sqrt nJ/\log_2 n)\Rightarrow(\gamma_g,Z,\gamma_g/Z)$.
+All positive moments of the normalized score and of $\sqrt n/L$ converge.
+A single growth-sampled depth has finite limiting inverse moments
+precisely below order four. Moreover $\E Z=3\sqrt\pi/2$.
+\end{proposition}
+\begin{proof}
+The typical mass exponent and the weak limit of the rooted measured trees
+are the results of \cite{growth}. For a growth-sampled leaf $I$, the
+information $Y=-\log p_I/\log n$ satisfies
+$\PP(Y>t\mid T)\le\min(1,n^{1-t})$. Its convergence in probability to
+$\gamma_g$ therefore gives convergence in mean, also after taking
+conditional expectation $h=\E(Y\mid T)$. Root distance is continuous
+under common compact embeddings, so integrating gives $L/\sqrt n\Rightarrow
+Z>0$. The same authors' annealed height density $8x^3e^{-2x^2}$ gives
+the limiting mean after multiplication by $\sqrt8$ and the claimed
+threshold for the continuum sampled leaf.
+
+For the finite-sample bound let $a_{n,d}=\E N_{n,d}$ be the mean
+number of leaves at depth $d$. In one growth step,
+$a_{n+1,d}-a_{n,d}=2\PP(d_I=d-1)-\PP(d_I=d)$; solving backwards thus
+bounds $\PP(d_I=d)$ by $C(d+1)^3/n^2$. Here are details of the estimate.
+Writing $m=n-1$, Lagrange inversion gives
+\[
+ a_{n,d}=(m+1)\frac d{2m-d}
+       \prod_{i=0}^{d-1}\frac{2(m-i)}{2m-i}\quad (1\le d\le m).
+\]
+For $d\le m/2$, regard $m$ as real. The logarithmic derivative has
+absolute value $O((d+1)^2/m^2)$ by differentiating each factor.
+The function is at most $2d$; for $d>m/2$ that bound alone suffices for
+the difference. Thus $|\Delta a_{n,d}|\le C(d+1)^3/n^2$ uniformly.
+Inverting by a geometric series preserves this order. Summation gives
+$\PP(d_I\le x\sqrt n)\le Cx^4$, and uniform integrability below order
+four follows. At and above four, divergence follows by bounded truncation.
+
+For the stronger result on $L$, the displayed child probability yields
+$p(T_v)\ge (s_v/n)^2$ for every clade of size $s_v$ by multiplication.
+Take $k\ge3$ uniform leaf marks and let $B_k$ be the average pairwise
+depth of their most recent common ancestor. Counting edges shared by
+each pair gives $L=\sum_{v\ne\rho}p(T_v)\ge \E(B_k\mid T)$.
+In the marked skeleton of the cap proof, conditional on $j$ unary vertices,
+their counts across the $2k-1$ slots are a uniform weak composition, since
+all compositions admit the same side forests. Let $U$ be their number
+in the $k-1$ nonterminal slots, including the root stem. Then
+$B_k\ge(k-2+U)/\binom{k}{2}$ and
+\[
+ \PP(U=u\mid j)=
+ \frac{\binom{u+k-2}{k-2}\binom{j-u+k-1}{k-1}}{\binom{j+2k-2}{2k-2}}
+ \le C_k\frac{(u+1)^{k-2}}{(j+1)^{k-1}} .
+\]
+Summing against $(k-2+u)^{-t}$ gives $O((j+1)^{-t})$ for $t<k-1$.
+Since $j+2k-2$ is the marked path union length, its small-ball bound and
+conditional Jensen yield $\sup_n\E(\sqrt n/L)^t<\infty$ for each such
+$t$. Choose $k>r+2$ for any desired order $r$. The score has the same
+moment control because $h\le1$.
+\end{proof}
+The argument also applies to a clade bound $p(T_v)\ge c(s_v/n)^s$ with
+any fixed finite $s>0$. Choose an integer $b\ge\max(2,s)$ and average
+common ancestor depths of $b$-tuples. In the $k$-mark skeleton collapse
+maximal fringe subtrees containing fewer than $b$ marks. At least
+$\lceil k/(b-1)\rceil-1$ slots now carry at least $b$ descendant marks.
+Use these slots in the same composition count, increasing $k$ until their
+number exceeds the desired moment order plus one.

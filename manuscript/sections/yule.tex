@@ -1,0 +1,183 @@
+\section{The Yule entropy envelope and its two critical tilts}
+Throughout this section write $\ell=\log n$, $z=e^\beta>0$,
+$Z_n(z)=\sum z^{d_i}$ and $G_n(\beta)=\log Z_n(e^\beta)$.
+The Gibbs probabilities $p_i=z^{d_i}/Z_n$ give
+\[
+ L=G_n',\qquad \operatorname{Var}_p(d)=G_n'',\qquad S=G_n-\beta G_n'.
+\]
+Let $z_-<z_+$ be the roots of $2z\log z=2z-1$, and set $c_\pm=2z_\pm$.
+Define $f(\beta)=2e^\beta-1$ between the roots in the $\beta$ variable
+and extend by $c_-\beta$ on the left and $c_+\beta$ on the right.
+This extension is continuously differentiable.
+
+\begin{proposition}[Gibbs laws away from and at the critical points]
+Almost surely, simultaneously for each fixed real $\beta$,
+\[
+ (G_n/\ell,L/\ell,S/\ell,J)\to
+ (f,a,f-\beta a,j),\qquad a=f'(\beta),\quad j=(f/a-\beta)/\log2 .
+\]
+For $z_-<z<z_+$ put $q=2z-1$,
+$b(z)=\log W(z)-\log\Gamma(2z)$, $v=z b'(z)$, where $W$ is the
+mean-normalized external profile martingale limit. Almost surely,
+\begin{align*}
+ (G_n-q\ell,L-a\ell)&\to(b,v),\\
+ \big(S-(q-\beta a)\ell,\ell(J-j)\big)&\to
+ \big(b-\beta v,(b/a-qv/a^2)/\log2\big).
+\end{align*}
+The last coordinate is nondegenerate except at $z=1/2$. For any
+deterministic $z_n\to1/2$, $z_n\ne1/2$, one has
+$(1-J(z_n))/[\log(2z_n)]^2\to 1/(2\log2)$ almost surely.
+\end{proposition}
+\begin{proof}
+Splitting a leaf of depth $d$ increases $Z_n$ by $qz^d$. Thus
+$W_n=Z_n/C_n$ is a martingale,
+$C_n=\Gamma(n-1+2z)/[\Gamma(n)\Gamma(2z)]$.
+The analytic martingale theorem of Chauvin et al.\ \cite{profile}
+gives locally uniform interior convergence and $W(z)>0$ at the real
+parameter, as well as $d_{\min}/\ell\to c_-$ and $d_{\max}/\ell\to c_+$.
+Stirling's formula gives $G_n/\ell\to2z-1$ in the interior.
+The extreme-depth bounds give equicontinuity up to the endpoints. Beyond
+the right endpoint, with $\beta_+=\log z_+$,
+$\beta d_{\max}\le G_n(\beta)\le G_n(\beta_+)+(\beta-\beta_+)d_{\max}$.
+At the left endpoint use $d_{\min}$ in the same inequalities.
+Consequently the free energy has the claimed limit everywhere, on a
+common probability-one event by density. The convex difference quotient
+bounds give convergence of $G'_n/\ell$ since $f$ is differentiable.
+Relative entropy identities give the other limits.
+In the interior, differentiate $G_n-q\ell\to b$ on a small complex disk
+using Cauchy's formula. Substitution proves the corrections, and the
+conditional moment generating function $Z_n(ze^t)/Z_n(z)$ with
+$t=s/\sqrt{2z\ell}$ gives a conditional central limit theorem for the
+sampled depth centered at $2z\ell$ with scaling $\sqrt{2z\ell}$.
+
+For nondegeneracy split at the root. The P\'olya urn of left/right leaf
+counts gives a uniform limiting proportion $U$ independent of the two
+subtree profile functions, and
+$W=z[U^q W_1+(1-U)^q W_2]$. If $\log W-(q/2)W'/W$ were constant, taking
+a logarithmic derivative of this identity would force the binary entropy
+of $w=U^qW_1/(U^qW_1+(1-U)^qW_2)$ to equal $q/(2z)-\log z$.
+For $q\ne0$ its conditional support contains all interior weights,
+which contradicts constancy of this entropy. For $q=0$ apply Kraft.
+Finally $J'=-G_nG_n''/(L^2\log2)$, $G_n(-\log2)=0$ and
+$G_n''/\ell,G_n'/\ell\to2z$ locally uniformly near $1/2$.
+Integrating the derivative gives the claimed coefficient.
+\end{proof}
+
+\begin{theorem}[All Yule depth laws]\label{th:yule-law}
+Let $-\log u_n/\log n\to\gamma$, $1/n\le u_n\le1$, and define
+\[
+ s(x)=x-1-x\log(x/2),\qquad
+ I_\gamma=\{x\in[c_-,c_+]:s(x)\ge\gamma\}.
+\]
+For a realization of the Yule process the closed attainable sets of
+$(\eta_n,h)$, $\eta_n=\sum p_i\delta_{d_i/\ell}$, under this cap converge
+almost surely in Hausdorff distance to
+\[
+ \left\{(\eta,H): \eta\in\mathcal P(I_\gamma),\
+                  \gamma\le H\le\int s(x)\,\eta(dx)\right\}.
+\]
+Use the weak topology on measures, metrized for example by bounded
+Lipschitz distance. In $(L/\ell,h)$ coordinates the region is exactly
+$\{(x,H):x\in I_\gamma,\ \gamma\le H\le s(x)\}$.
+\end{theorem}
+\begin{proof}
+By the extreme-depth laws all supports eventually lie in a common compact
+interval. At any point $x$ of the limiting interval use the parameter
+$\beta_x=\log(x/2)$. A bin of radius $\delta$ about $x$ contains at most
+$Z_n(e^{\beta_x})e^{(-\beta_x x+|\beta_x|\delta)\ell}$ leaves. Its
+exponent is at most $f(\beta_x)-\beta_x x+|\beta_x|\delta=s(x)+O(\delta)$.
+A bin separated from $I_\gamma$ thus has vanishing total mass by the
+cap. The entropy of finitely many bin masses is bounded by the logarithm
+of the number of bins. The conditional entropy within a bin is bounded
+by the logarithm of its count. Dividing by $\ell$, passing to a convergent
+subsequence using bins whose boundaries are continuity points, then letting
+$\delta\downarrow0$, proves the upper bound. The lower bound is the cap.
+
+For an interior point $x$ the Gibbs law at $\beta_x$ puts mass $1-o(1)$
+in the window $|d-x\ell|\le\ell^{3/4}$ by the conditional depth CLT.
+Every leaf there has Gibbs mass at most $n^{-s(x)+o(1)}$, so the window
+contains at least $n^{s(x)-o(1)}$ leaves. Approximate a target measure
+by a finite atomic law $\sum \pi_i\delta_{x_i}$ with distinct interior
+$x_i$ satisfying $s(x_i)>\gamma$; moving the atoms towards 2 allows this
+when $\gamma<1$. For $\gamma<H<\sum\pi_i s(x_i)$ choose a common
+$t\in(0,1)$ with $H=\sum\pi_i[\gamma+t(s(x_i)-\gamma)]$.
+Distribute each $\pi_i$ equally among $\lceil n^{\gamma+t(s(x_i)-\gamma)}\rceil$
+leaves of its window. The windows are eventually disjoint and the actual
+cap is respected. A vanishing uniform mixture handles positivity.
+Approximation gives all boundary points. At $\gamma=1$ uniform mass
+gives the sole limiting pair $(\delta_2,1)$. Countably many rational
+targets and compactness upgrade density to Hausdorff convergence. Jensen
+gives the scalar upper bound, and $\eta=\delta_x$ attains it.
+\end{proof}
+For arbitrary random allocations the possible limit laws are precisely
+the probability laws supported by this deterministic feasible set when
+external randomization is allowed: finite nets and a measurable nearest
+selection realize mixtures. The best limiting score equals one exactly
+when $\gamma\le\log2$, since $s(x)/(x\log2)\le1$ with equality only
+at $x=1$. Exact finite equality requires $2^{-d_{\min}}\le u_n$, whose
+power-law transition is at $\gamma=c_-\log2$ away from equality.
+For example the cap $n^{-1/2}$ permits asymptotic unit score under Yule
+whereas Theorem~\ref{th:cap} gives order $n^{-1/4}\log n$ under PDA.
+
+\begin{theorem}[Critical score at fixed leaf count]\label{th:critical}
+At either $z=z_\pm$ set $q=2z-1=a\beta$, $a=2z$,
+$b=|\beta|\sqrt{\pi a/2}$ and $C=1/b$. Then jointly in probability
+\[
+ \left(\frac{L-a\ell}{\sqrt\ell},\frac S{\sqrt\ell},\sqrt\ell\,J\right)
+ \longrightarrow\left(-b/\beta,\ b,\ b/(a\log2)\right).
+\]
+There is a positive, nondegenerate random variable $\mathcal D_z$ such that
+\[
+ S+\beta(L-a\ell)+\tfrac12\log\ell\ \longrightarrow\
+ \log(C\mathcal D_z)\qquad\text{in probability}.
+\]
+On almost every growth trajectory $\liminf_n\sqrt\ell\,J=0$.
+\end{theorem}
+\begin{proof}
+Embed the splitting chain in continuous time with independent rate-one
+leaf clocks. Write $V_u(t)=qt-\beta d_u$, $W_t=\sum e^{-V_u}$ and
+$D_t=\sum V_u e^{-V_u}$. At every time
+\[
+ S(t)=\log W_t+D_t/W_t,\qquad
+ \beta(L(t)-at)=-D_t/W_t.
+\]
+The critical derivative martingale converges almost surely to a strictly
+positive $D_\infty$ and $W_t\to0$ \cite{connecting,seneta}.
+To identify the normalization, sample every $\delta$ time units. The
+one-step transform is
+$\E\sum e^{-sV}=\exp\{\delta(2e^{s\beta}-1-sq)\}$.
+At $s=1$ it has value one, derivative zero and second derivative
+$\delta a\beta^2$. The leaf count $N$ at time $\delta$ is geometric
+with all moments. For $X=\sum e^{-V}$,
+$\E X^2\le(\E N^3\,\E\sum e^{-4V})^{1/2}<\infty$ by two applications
+of Cauchy--Schwarz; $\sum V_+e^{-V}\le N/e$.
+These verify the boundary and logarithmic integrability hypotheses of
+A\"id\'ekon--Shi \cite{seneta}, which yields
+$\sqrt{j\delta}W_{j\delta}\to C D_\infty$ in probability.
+
+The stopping time for $n$ leaves is $\tau_n=\sum_{j<n}E_j/j=\ell+B+o(1)$
+almost surely, with independent unit exponentials $E_j$. To transfer the
+grid statement, restrict to $|\tau_n-\ell|\le K$, discretize this
+interval with fixed mesh $\delta$ on the original time grid, and use
+convergence in probability at its finitely many neighboring grid indices.
+Since $Z(t)=\sum z^{d_u}$ varies monotonically (split increments have
+sign $q$), neighboring grid values bound $W_t$ up to a factor
+$e^{|q|\delta}$. Let $\delta\downarrow0$, then $K\to\infty$.
+This gives $\sqrt\ell W_{\tau_n}\to C D_\infty$ in probability.
+Substitution in the two identities proves the three limits since
+$\tau_n-\ell=O_P(1)$. Also
+\[
+ S+\beta(L-a\ell)=G_n-q\ell
+   =\log W_{\tau_n}+q(\tau_n-\ell).
+\]
+Set $\mathcal D_z=e^{qB}D_\infty$. At the root the same uniform split
+as above gives
+$\mathcal D_z\overset d=z[U^q\mathcal D_1+(1-U)^q\mathcal D_2]$
+for independent subtree copies, because the corrections proportional
+to the vanishing additive martingales disappear. A positive constant
+would require $U^q+(1-U)^q$ constant, impossible for these $q$.
+Finally \cite{seneta} gives $\limsup_j\sqrt j W_j=\infty$ almost surely.
+Along a subsequence realizing it, $j^{-1/2}\le W_j\le1$ eventually,
+hence $S(j)/\sqrt j\to0$. Now $\log N(j)/j\to1$ and the first-order law
+for $L$ gives the asserted lower limit.
+\end{proof}

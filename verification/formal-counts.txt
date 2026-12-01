@@ -1,0 +1,15 @@
+SackinWidth: 7 theorems
+InverseMoments: 13 theorems
+Catalan: 57 theorems
+CatalanGap: 19 theorems
+CatalanCounts: 22 theorems
+MarkedSeries: 23 theorems
+MarkedProfile: 15 theorems
+ExtensionRandomMultiMarked: 222 theorems
+ExtensionRandomSmallBall: 55 theorems
+ExtensionRandomRadial: 39 theorems
+ExtensionRandomRadialWeak: 32 theorems
+ExtensionRandomContour: 37 theorems
+ExtensionRandomWeighted: 12 theorems
+ExtensionRandomMomentTransfer: 13 theorems
+566 theorems across 14 mathematical modules passed the axiom audit.

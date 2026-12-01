@@ -1,0 +1,34 @@
+verify_cap.py
+Trees: 196; distinct depth/cap cases: 61; grid comparisons: 239465.
+verify_depth_ranks.py
+Exact rank CDFs: 123; forest counts: 42; marked rank/subset checks: 88940.
+h=1, P(M_1000 >= h)=1.000000000, limit=1.000000000
+h=2, P(M_1000 >= h)=0.499248873, limit=0.500000000
+h=3, P(M_1000 >= h)=0.061844411, limit=0.062500000
+h=4, P(M_1000 >= h)=0.000463105, limit=0.000488281
+Cut/mark identities checked for 120 (h,n,m) combinations.
+t=0.5: discrete spine 0.9400412, sech^2(t/2) 0.9400148
+t=1: discrete spine 0.7864814, sech^2(t/2) 0.7864477
+t=2: discrete spine 0.4199795, sech^2(t/2) 0.4199743
+verify_growth.py
+Checked exact growth-depth PMFs and means on 6917 plane trees, 2 to 10 leaves.
+Checked clade mass inequality and core-slot lengths on 64999 marked trees.
+verify_joint.py
+n=4, 48 Yule histories and exact joint moments passed.
+n=5, 384 Yule histories and exact joint moments passed.
+n=6, 3840 Yule histories and exact joint moments passed.
+2055 PDA trees: address counts, cascade mean, width bound and shallow ranks passed.
+verify_pda_depth.py
+2055 plane trees (2–9 leaves): depth counts, B2 means,
+nodewise/entropy scoring, monotonicity and marked entropy identities verified.
+13792 near-top grafts produced distinct trees within each parameter group.
+verify_pda_top.py
+6917 plane trees, 319 size/height/top-profile classes, 20751 entropy and truncation checks.
+Top-window PGF at [0.6, 0.8, 0.95] is between 0.149674 and 0.150388 (endpoints rounded).
+verify_yule_gibbs.py
+625 plane trees across n=2..8, 6 depth tilts each.
+Exact profile expectation, split drift and Kraft identity verified.
+Node-by-node J, Gibbs identity and treewise monotonicity agree.
+The entropy envelope gap equals the KL divergence for every test tree.
+Two depth partitions give the asserted conditional-entropy upper bound.
+Verified both critical coefficients and 1250 martingale/entropy identities.

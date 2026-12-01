@@ -1,0 +1,111 @@
+# Yule 树在两个临界深度倍率处的平衡度
+
+从一片叶开始，每次等概率选一片叶二分。停止在 $n\ge2$ 片叶，叶 $i$ 的深度是 $d_i$。令 $Z_n=\sum_i z^{d_i}$、$p_i=z^{d_i}/Z_n$，平均叶深为 $L_n=\sum_i p_i d_i$，自然熵为 $H_n=-\sum_i p_i\ln p_i$，平衡度为 $J_n=H_n/(L_n\ln2)$。本篇处理 $2z\ln z-2z+1=0$ 的两个根。已知对这两根均有 $J_n\to0$、$L_n/\ln n\to 2z$ 几乎必然。[E05-1 的一阶定理](Yule树的深度加权.md)
+
+## 先行结论
+
+- Chauvin 与 Rouault 在同一个二元 Yule 过程中研究了深度多项式、两个临界倍率和连续时间的导数鞅，并说明它和固定叶数的随机二叉搜索树如何相连。其临界导数鞅有几乎必然极限。[论文 §2.2–3](https://chauvin.perso.math.cnrs.fr/connecting.pdf#page=6)
+- Aïdékon 与 Shi 对边界分枝随机游走给出临界加法鞅的精确归一化，以及归一化之后的几乎必然上极限。这两个定理都适用于下文的固定时间间隔骨架，无需非格点假设。[定理 1.1–1.2](https://arxiv.org/pdf/1102.0217#page=4)
+- Monthus 与 Garel 在固定代数且键能随机的 Cayley 树聚合物模型中研究过临界 Gibbs 权重，也得到平均熵的平方根标度。这与这里每个叶深决定权重、停止在固定叶数的观测模型有别。[原始研究](https://doi.org/10.1103/PhysRevE.75.051119)
+
+以下把已有的两个临界鞅定理转为 $J^1$ 的系数、联合收敛及收敛方式。本次查阅的上述论文均未直接列出这两个固定叶数平衡度系数。
+
+## 定理
+
+对任一个临界根，写 $\ell=\ln n$、$\beta=\ln z$、$a=2z$、$q=2z-1=a\beta$，并设
+$$
+\sigma=|\beta|\sqrt a,\qquad b=\sigma\sqrt{\pi/2},\qquad C=1/b.
+$$
+在同一无限 Yule 生长过程上，有以下联合依概率收敛，
+$$
+\boxed{\left(\frac{L_n-a\ell}{\sqrt\ell},\
+              \frac{H_n}{\sqrt\ell},\
+              \sqrt\ell J_n\right)
+  \ \xrightarrow{P}\
+  \left(-\frac b\beta,\ b,\ \frac b{a\ln2}\right).}                 \tag{1}
+$$
+两个临界倍率的结论也同时成立。单树之间在这一尺度的波动消失，但在几乎每条无限生长轨道上仍有 $\liminf_n\sqrt{\ln n}\,J_n=0$。
+
+| 临界倍率 $z$ | $a$ | $(L_n-a\ell)/\sqrt\ell$ 的极限 | $H_n/\sqrt\ell$ 的极限 | $\sqrt\ell J_n$ 的极限 |
+|---|---:|---:|---:|---:|
+| $0.186682309$ | $0.373364618$ | $+0.765820$ | $1.285311$ | $4.966491$ |
+| $2.155535204$ | $4.311070407$ | $-2.602271$ | $1.998646$ | $0.668845$ |
+
+还有一个可由同一棵观测树计算的随机残差。存在只依赖离散树生长轨道、严格正且非退化的 $\mathcal D_z$，使
+$$
+H_n+\beta(L_n-a\ell)+\tfrac12\ln\ell
+   \ =\ \ln Z_n-q\ell+\tfrac12\ln\ell
+   \ \xrightarrow{P}\ \ln(C\mathcal D_z).                          \tag{2}
+$$
+
+这也给出平衡度本身的一项非退化极限。利用同一棵树的加权平均叶深作中心化，设
+$$
+ m_n(L_n)=\frac{\beta(a\ell-L_n)-\tfrac12\ln\ell}{(\ln2)L_n}.
+$$
+因为 \(L_n/\ell\to a\)，式 (2) 直接给出
+$$
+ \ell\,\{J_n-m_n(L_n)\}\xrightarrow{P}
+       \frac{\ln(C\mathcal D_z)}{a\ln2}.
+$$
+只用叶数作中心化时，式 (1) 给出首个非零尺度。使用这里的随机中心时，剩余的随机波动在 \(1/\ell\) 尺度上可以识别。
+
+## 证明
+
+**连续时间的两个恒等式。** 给每片在生叶独立的速率一指数时钟，到时时分裂为两个深度各增一的孩子。在叶数从 $m$ 增至 $m+1$ 时，等待时间服从速率 $m$ 的指数分布，被选叶在这 $m$ 片中均匀。记在生叶数为 $N(t)$，首次有 $n$ 叶的时刻为 $\tau_n$。有限树 $T_n$ 可以用该时刻的树来实现。对叶 $u$ 设
+$$
+V_u(t)=qt-\beta d_u,\quad
+W_t=\sum_u e^{-V_u(t)}=e^{-qt} Z(t),\quad
+D_t=\sum_u V_u(t)e^{-V_u(t)} .
+$$
+于是对任意 $t$ 都有
+$$
+qt-\beta L(t)=D_t/W_t,\qquad H(t)=\ln W_t+D_t/W_t .                \tag{3}
+$$
+这是将 $p_u=e^{-V_u}/W_t$ 直接代回得到的恒等式。导数鞅恰为 $-\beta z\,\partial_z[e^{-(2z-1)t}\sum z^{d_u}]$，因为 $q=2z\beta$。由连续时间 Yule 导数鞅定理，$D_t\to D_\infty$ 几乎必然。加法鞅 $W_t\to0$ 几乎必然，且 $D_\infty>0$ 几乎必然，正性也可由下面的时间骨架定理确认。[连续时间 Yule 鞅](https://chauvin.perso.math.cnrs.fr/connecting.pdf#page=6)
+
+**固定网格。** 对任意 $\delta>0$，每隔 $\delta$ 个时间单位观察一次 $V$，得到通常的离散代分枝随机游走，每个在生叶到下一次观测之间产生的后代点云相互独立。预期深度多项式为 $E\sum r^{d_u}=\exp[(2r-1)\delta]$，因为分裂一叶令多项式增加 $(2r-1)r^{d_u}$。相应的一步强度拉普拉斯变换为
+$$
+E\sum_u e^{-s V_u(\delta)}
+  =\exp\{\delta(2e^{s\beta}-1-sq)\}.
+$$
+取 $s=1$，其函数值为一、导数为零、二阶导数为 $\delta\sigma^2$。平均后代数是 $e^\delta>1$，过程永不灭绝。为验证两个对数矩条件，$N(\delta)$ 的分布为参数 $e^{-\delta}$ 的几何分布。记一步的 $X=\sum e^{-V}$、$\widetilde X=\sum V_+e^{-V}$。有 $\widetilde X\le N(\delta)/e$。另有
+$$
+ X^2\le N(\delta)\sum e^{-2V},\qquad
+ E X^2\le\left(E N(\delta)^3\right)^{1/2}
+              \left(E\sum e^{-4V}\right)^{1/2}<\infty .
+$$
+最后一式用求和的 Cauchy–Schwarz 不等式将 $N\sum e^{-2V}$ 逐样本控制为 $N^{3/2}(\sum e^{-4V})^{1/2}$。因此 Aïdékon–Shi 定理 1.1 在此骨架上给出
+$$
+\sqrt{j\delta}\,W_{j\delta}\ \xrightarrow{P}\ C D_\infty
+\qquad (j\to\infty).                                                \tag{4}
+$$
+对各网格，极限中是同一连续时间导数鞅的极限。一步方差里的 $\delta$ 恰被时间换算抵消。[假设 (1.1)、(1.4)–(1.5) 及定理 1.1](https://arxiv.org/pdf/1102.0217#page=3)
+
+**从确定时刻到固定叶数。** 可写 $\tau_n=\sum_{m=1}^{n-1}E_m/m$，其中 $E_m$ 为独立标准指数变量。因为 $\sum_m\operatorname{Var}[(E_m-1)/m]<\infty$ 且调和数与 $\ln n$ 之差收敛，可知 $\tau_n-\ell\to B$ 几乎必然，$B$ 有限。令 $\xi=e^{-B}>0$。每次分裂使 $Z(t)$ 的增量为 $qz^{d_u}$，它的符号对整条轨道固定。
+
+先限制到 $|\tau_n-\ell|\le K$ 的事件，$K$ 可取得任意大。对固定 $\delta$，覆盖 $[\ell-K,\ell+K]$ 所需网格点数与 $n$ 无关，且每个网格点 $s$ 都满足 $s/\ell\to1$。由 (4) 及有限并集界，这些点上的 $\sqrt\ell W_s$ 同时距 $CD_\infty$ 为 $o_P(1)$。在两个相邻网格点之间，$Z(t)$ 单调而 $e^{-qt}$ 的变化因子介于 $e^{-|q|\delta}$ 与 $e^{|q|\delta}$。因此内部的 $\sqrt\ell W_t$ 被两个端点中的最小值乘 $e^{-|q|\delta}$、最大值乘 $e^{|q|\delta}$ 夹住。因 $D_\infty$ 有限，依次取 $n\to\infty$、$\delta\downarrow0$、$K\to\infty$ 得
+$$
+\sqrt\ell W_{\tau_n}\xrightarrow{P}CD_\infty,\qquad
+D_{\tau_n}\longrightarrow D_\infty\quad\text{几乎必然}.            \tag{5}
+$$
+这一步没有把仅在确定时刻成立的依概率收敛直接代入随机时刻。
+
+**分数与残差。** 由 (5) 和 $D_\infty>0$，$D_{\tau_n}/(\sqrt\ell W_{\tau_n})\to b$ 依概率，而 $\ln W_{\tau_n}=-\tfrac12\ln\ell+O_P(1)$。代入 (3)，利用 $q=a\beta$ 和 $\tau_n-\ell=O_P(1)$，得到 (1)。对任何给定的两个倍率，有限并集界给出联合结论。
+
+再设 $\mathcal W_n=n^{-q}Z_n$、$\mathcal D_n=(q\ell-\beta L_n)\mathcal W_n$。有
+$$
+\mathcal W_n=e^{q(\tau_n-\ell)}W_{\tau_n},\qquad
+\mathcal D_n=e^{q(\tau_n-\ell)}
+   [D_{\tau_n}+q(\ell-\tau_n)W_{\tau_n}] .
+$$
+故 $\mathcal D_n\to\mathcal D_z=\xi^{-q}D_\infty$ 几乎必然，$\sqrt\ell\,\mathcal W_n\to C\mathcal D_z$ 依概率，且 $\mathcal W_n\to0$ 几乎必然。取对数得到 (2)。$\mathcal D_z$ 是纯离散树统计量的极限。为证非退化，分裂根部后，令左右两支分别按自己的独立 Yule 生长序列演化。挑选哪一支作下一次分裂的序列仅按两支叶数抽取，相当于从 $(1,1)$ 开始的 Pólya 罐。故两支叶数比例趋于 $(U,1-U)$，其中 $U$ 均匀于 $(0,1)$，且与两支内部的生长序列独立。根分叉给每支的 $\mathcal D$ 额外加上该支 $\mathcal W$ 乘 $q\ln(n/n_i)-\beta$，其中 $n_i$ 是该支叶数。两项修正皆因 $\mathcal W_{n_i}\to0$ 消失。遂有
+$$
+\mathcal D_z\ \overset d=\ z\{U^q\mathcal D_z^{(1)}+(1-U)^q\mathcal D_z^{(2)}\},
+$$
+两副本独立同分布。如果 $\mathcal D_z$ 几乎处处等于一个正常数，就须有 $z[U^q+(1-U)^q]=1$ 几乎处处。两个临界 $q$ 均不等于 $0$ 或 $1$，括号内是非常数，产生矛盾。[根分裂与鞅递推](https://chauvin.perso.math.cnrs.fr/connecting.pdf)
+
+**几乎必然下极限。** 对 $\delta=1$ 的骨架，Aïdékon–Shi 定理 1.2 给出 $\limsup_{j\to\infty}\sqrt j\,W_j=\infty$ 几乎必然。沿实现该发散的随机子序列，$W_j\to0$、$D_j\to D_\infty$，且最终 $j^{-1/2}\le W_j\le1$。由 (3) 有 $H(j)/\sqrt j\to0$。反演上面的到达时间，$\ln N(j)/j\to1$ 几乎必然。前篇的一阶结论又给出 $L_{N(j)}/\ln N(j)\to a$ 几乎必然。故在同一子序列上 $\sqrt{\ln N(j)}J_{N(j)}\to0$。由非负性得到所声称的下极限。这解释了 (1) 采用依概率收敛的必要性。[定理 1.2](https://arxiv.org/pdf/1102.0217#page=4)
+
+## 再下一阶的范围
+
+式 (1) 确定了两个临界点处分数的首个非零尺度。式 (2) 给出的非退化波动用到了观测树的 $L_n$ 进行中心化。若只扣除确定项 $b/(a\ln2\sqrt\ell)$，再研究误差的非退化分布，还需要临界加法鞅归一化误差与导数鞅误差的更细联合渐近。Maillard 与 Pain 在分枝布朗运动中给出了涉及柯西过程的加法鞅波动定理，Hou、Ren 与 Song 在分枝随机游走中研究了导数鞅的稳定波动。前者的粒子运动为布朗运动，后者只控制导数鞅的误差，这两项结果均未给出本 Yule 树在确定中心化下的进一步波动律。[Maillard 与 Pain](https://arxiv.org/abs/2103.10412) · [Hou、Ren 与 Song](https://doi.org/10.1016/j.spa.2024.104338)

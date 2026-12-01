@@ -1,0 +1,105 @@
+# 候选叶数增长时的最浅优势叶
+
+在 $n$ 叶 PDA 满二叉树上，均匀无放回取 $m=m_n$ 片候选。将 $1-\varepsilon_n$ 赋给其中最浅的一片叶，其余 $n-1$ 片均分 $\varepsilon_n>0$，且 $\varepsilon_n\to0$。令 $D_n$ 为候选最小深度，$\bar d_n$ 是全树均匀平均叶深，$A=\sqrt8\int_0^1 e$ 是 E05 的面积极限。无论树形都有
+$$
+ L_n=\left(1-\frac{n\varepsilon_n}{n-1}\right)D_n+
+       \frac{n\varepsilon_n}{n-1}\bar d_n,\qquad J_n=H_n/L_n .
+$$
+
+## 定理：稀疏候选的闭式极限
+
+若 $m\to\infty$、$m/n\to0$，取 $B_n=\sqrt{n/m}$，则
+$$
+ (D_n/B_n,\bar d_n/\sqrt n)\ \Rightarrow\ (W,A),\qquad
+ \Pr(W\ge t)=\frac1{\cosh^2(t/2)}\quad(t\ge0),\qquad W\perp A .
+$$
+在 $\lambda=\lim\varepsilon_n\sqrt m$ 存在时有下列推论。
+
+| $\lambda$ | 平衡度极限 | 极限矩 |
+|---|---|---|
+| $0$ | $B_nJ_n/H_n\Rightarrow1/W$ | $0<s<2$ 时 $s$ 阶矩收敛；$s\ge2$ 时趋于无穷 |
+| $0<\lambda<\infty$ | $B_n J_n/H_n\Rightarrow1/(W+\lambda A)$ | 所有固定正阶矩收敛到有限值 |
+| $+\infty$ | $\varepsilon_n\sqrt n\,J_n/H_n\Rightarrow1/A$ | 所有固定正阶矩收敛到有限值 |
+
+故这个模型的一个完整累积分布为 $\Pr(1/W\le y)=\cosh^{-2}(1/(2y))$，$y>0$。根附近较浅的候选叶给出 $W$，轻叶的总贡献由独立的全树面积 $A$ 给出。下面以计数证明联合收敛。
+
+### 1. 根部可观察到多深
+
+取子代数为 0 或 2、概率各半的普通 Galton–Watson 树。其叶数 $N$ 的概率为 $q_\ell=2\,4^{-\ell}c_\ell$，其中 $c_\ell=\binom{2\ell-2}{\ell-1}/\ell$；这是因为每棵 $\ell$ 叶树恰有 $2\ell-1$ 个节点。给定 $N=n$ 后得到 PDA 对应的均匀有序树。以 $S_b$ 表示 $b$ 个独立普通树叶数之和。
+
+用无限单脊树来描述近根子树。每个脊点有两个孩子，等概选一个延续无限脊，另一个孩子接独立的普通树。高 $h$ 的根截断揭示深度 $<h$ 的全部点及其孩子数，第 $h$ 层的 $b$ 个点尚未揭示孩子数。记截断中已完成的叶数为 $f$。在无限单脊树上，一个特定的有限截断构型比普通树有 $b$ 倍概率：指定脊终点后，每个脊节点原来为二叉的概率 $1/2$ 正好被选择下一脊点的 $1/2$ 代替，有 $b$ 种脊终点可选。这是 Kesten 的局部树构造。[Abraham 与 Delmas，条件树的局部极限](https://cermics.gitlab.enpc.fr/delmas/Publi/survey.pdf)
+
+条件 $N=n$ 的树，在 $b>0$ 的截断上相对于单脊树有如下确切密度比
+$$
+ R=\frac{\Pr(S_b=n-f)}{b\,q_n}.
+$$
+给定普通树的截断，边界上的普通子树独立，故上式成立。若 $s=n-f\ge b$，Catalan 森林公式为
+$$
+ \frac{\Pr(S_b=s)}{b q_s}
+ =
+ \frac{2s-1}{2s-b}\prod_{i=1}^{b-1}\frac{2(s-i)}{2s-i}.
+$$
+由取对数，右侧在 $s\to\infty$ 且 $b=o(\sqrt s)$ 时趋于 1。单脊树第 $j$ 层平均有 $1+j$ 个节点：每一层的非脊点平均留一个孩子，而脊点留两个。因此 $b=O_P(h+1)$，$f=O_P((h+1)^2)$。对任意 $h=o(\sqrt n)$，有 $f/n\to0$、$b/\sqrt n\to0$ 依概率成立，且由 $q_s\asymp s^{-3/2}$ 及 Stirling 渐近等价式得 $q_{n-f}/q_n\to1$ 依概率。故 $R\to1$ 依单脊树概率；两种截断律共有质量至少为 $\mathbb E_{\rm spine}\min(R,1)\to1$，即其总变差趋零。条件树在 $h$ 层之前已终止的额外情形也包含在这个界中。增长截断深度的这种总变差近似已有文献；这里的森林比值是全二叉树特例的直接证明。[Devroye、Goh 与 Zhao，式 (41) 及前文](https://luc.devroye.org/Devroye%2BGoh%2BZhao-The_peel_number_and_the_leaf_height_of_a_Galton_Watson_tree-2021-2022.pdf)
+
+### 2. 看不到浅候选的概率
+
+给定根截断，$D_n\ge h$ 的概率是超几何量 $\binom{n-f}{m}/\binom nm$。取 $h$ 为 $t B_n$ 向上取整，$t>0$ 固定。在单脊截断下 $f=O_P(n/m)$；条件树同样成立。把超几何比写为 $\prod_{i=0}^{m-1}(1-f/(n-i))$，其对数为 $-mf/n+O_P(1/m+m/n)$，故可用 $\exp(-\eta f)$ 替换，$\eta=m/n$。两者均有界，均值的差也趋零。
+
+令 $F_j$ 为普通树中深度 $<j$ 的叶数，$u_j=1-\mathbb E e^{-\eta F_j}$，$u_0=0$。把根为叶与根有两个孩子分别求和，得
+$$
+ u_{j+1}=u_j+\frac{1-e^{-\eta}-u_j^2}{2}.
+$$
+单脊树中深度 $<h$ 的叶数来自沿脊的独立普通树，其拉普拉斯变换因此是 $\prod_{j=0}^{h-1}(1-u_j)$。令 $b_\eta=\sqrt{1-e^{-\eta}}$，$y_j=u_j/b_\eta$，则 $0\le y_j\le1$，并有
+$$
+ y_{j+1}=y_j+b_\eta(1-y_j^2)/2.
+$$
+这是微分方程 $y'=(1-y^2)/2$、$y(0)=0$ 的 Euler 递推。在 $j b_\eta$ 的任意固定有界区间，右端 Lipschitz，精确解 $y(t)=\tanh(t/2)$ 二阶导数有界，故局部误差 $O(b_\eta^2)$；迭代后最大误差 $O(b_\eta)$。因 $h b_\eta\to t$，
+$$
+ \sum_{j<h}\ln(1-u_j)=-\sum_{j<h}b_\eta y_j+O(h b_\eta^2)
+ \ \longrightarrow\ -\int_0^t\tanh(v/2)\,dv=-2\ln\cosh(t/2).
+$$
+结合截断的总变差收敛即得 $W$ 的生存函数。
+
+### 3. 与全树面积的独立性
+
+对上面的 $h$，给定条件树根截断，令 $s=n-f$、$b$ 为边界点数。在 $b>0$ 时，边界子树的尺寸具有独立普通树在 $S_b=s$ 条件下的分布。只要 $s/n\to1$、$b/\sqrt n\to0$，这片森林中最大子树的叶数除以 $n$ 趋于 1。以下给出该断言的直接证明。
+
+对任意确定的此类 $s,b$，$\Pr(S_b=s)/(bq_s)\to1$ 如上。未加条件的 $S_{b-1}/s\to0$ 依概率，因为 $q_\ell=O(\ell^{-3/2})$ 给出 $\Pr(N>s)=O(s^{-1/2})$、$\mathbb E[N\,1_{N\le s}]=O(\sqrt s)$，再对大项用并集界、小项用 Markov 不等式。固定 $0<\delta<1/2$，在 $S_b=s$ 条件下，存在一棵至少 $(1-\delta)s$ 叶子树的概率为
+$$
+ \frac{b\,\mathbb E\big[q_{s-S_{b-1}}1_{\{S_{b-1}\le\delta s\}}\big]}{\Pr(S_b=s)}.
+$$
+候选巨树互斥。期望中除以 $q_s$ 后，指示事件上的比例有界且依概率趋于 1，故整个式子趋于 1。这对每个 $\delta$ 成立，也适用于以概率满足上述尺度条件的随机 $s,b$（沿任意子序列再取几乎处处收敛子序列）。
+
+给定截断与子树尺寸，按最大尺寸选一棵（并列时以序号破同分），树形条件均匀。其归一化平均叶深收敛到 $A$；对给定尺寸的任意有界连续测试函数，其条件期望趋于常数 $\mathbb E g(A)$。在全树平均叶深除以 $\sqrt n$ 中，该子树的系数为其叶数比例的 $3/2$ 次方，趋于 1；其叶深基点偏移至多 $h/\sqrt n=o(1)$。其余叶的总数为 $o_P(n)$，而全树高度除以 $\sqrt n$ 紧，故贡献 $o_P(1)$。因此，对任何只取决于截断、值在 $[0,1]$ 的统计量 $Z_n$，有 $\mathbb E[Z_n g(\bar d_n/\sqrt n)]-\mathbb E Z_n\,\mathbb E g(A)\to0$。取 $Z_n=\binom{n-f}{m}/\binom nm$，即可得到 $D_n/B_n$ 与面积的联合极限及独立性。
+
+### 4. 转回平衡度及矩
+
+在有限 $\lambda$ 情形，公式给出 $L_n/B_n\Rightarrow W+\lambda A$。若 $\lambda=0$，对 $m$ 个候选使用单叶深度的小值概率 $\Pr(d\le x\sqrt n)\le Cx^2$ 及并集界，得 $\Pr(D_n\le u B_n)\le Cu^2$，统一于 $n$。又 $L_n\ge(1-\varepsilon_n)D_n$，所以 $s<2$ 的矩一致可积。极限在零处满足 $\Pr(W\le t)\sim t^2/4$，对 $s\ge2$ 用有界截断推出发散。若 $\lambda>0$，$\varepsilon_n\sqrt m$ 有正常数下界，$L_n/B_n$ 至少为某正常数乘 $\bar d_n/\sqrt n$，其倒数全阶矩一致可积性已有 [E05 证明](../E05/异质叶权的极限与逆矩.md)。若 $\lambda=\infty$，则 $D_n/(\varepsilon_n\sqrt n)=O_P(1/(\varepsilon_n\sqrt m))\to0$，用同一面积界得全阶矩收敛。
+
+## 推论：增长候选中的第 $k$ 浅叶
+
+固定 $k\ge1$。在上述稀疏候选尺度，记 $K_n(t)$ 为深度小于 $\lceil tB_n\rceil$ 的候选数。与 $A$ 联合，这个计数收敛为独立于 $A$ 的非负整数变量 $K(t)$，其概率生成函数为
+$$
+ G_t(z)=\mathbb E z^{K(t)}=\cosh^{-2}\big(t\sqrt{1-z}/2\big),\qquad 0\le z\le1 .
+$$
+证明是将 $m$ 个候选各以概率 $1-z$ 独立保留。原候选中的所有浅叶都未被保留的条件概率为 $z^{K_n(t)}$。给定保留数 $m'$ 后，这些叶在整树上均匀无放回，且对固定 $z<1$ 有 $m'/m\to1-z$ 依概率。对任意确定的 $m'/m\to1-z$ 的序列应用前述联合极限，此时阈值变成 $t\sqrt{1-z}$；再对随机 $m'$ 条件化即得生成函数及其与有界面积测试函数的乘积分解。$G_t(1)=1$ 且在 1 连续，故无质量逸往无穷。
+
+记 $W_k$ 为第 $k$ 浅候选深度按 $B_n$ 归一化后的极限，其生存函数为
+$$
+ \Pr(W_k\ge t)=\sum_{j=0}^{k-1}G_t^{(j)}(0)/j!.
+$$
+这里意指 $D_{n,(k)}/B_n\Rightarrow W_k$，且 $W_k\perp A$；生成函数在 $0$ 附近的系数给出这些概率，右端连续。随 $t\to\infty$ 各固定系数趋于零，可由 $[z^j]G_t(z)\le 2^j G_t(1/2)$ 看出。将 $G_t$ 在 $t=0$ 展开，得
+$$
+ \Pr(W_k<t)\sim \frac{[v^{2k}]\sec^2(v)}{4^k}\,t^{2k}.
+$$
+事实上 $G_t(z)=\sum_{\ell\ge0}[v^{2\ell}]\sec^2(v)\,(z-1)^\ell t^{2\ell}/4^\ell$ 在 $t$ 的零邻域解析，所有 $\ell<k$ 项对 $\Pr(K(t)\ge k)$ 均抵消，$\ell=k$ 仅贡献 $z^k$ 的系数；系数严格正由 $\tan'(v)=1+\tan^2(v)$ 的系数递推得出。有限树上，若第 $k$ 浅候选的深度至多 $uB_n$，则有一组 $k$ 枚候选的路径并集至多 $kuB_n$。由 E05 的小值界并对候选子集求和，上界为 $\binom mk C_k(ku/\sqrt m)^{2k}\le C'_k u^{2k}$。因此改把优势丰度分给第 $k$ 浅候选时，定理表格仍成立，$W$ 换成 $W_k$，第一行的临界矩阶换成 $2k$。例如第二浅候选有 $\Pr(W_2<t)\sim t^4/24$。
+
+## 若候选占全体的正比例
+
+当 $m/n\to\theta\in(0,1]$ 时，候选最小深度在**原整数尺度**上趋于 $M_\theta$，且与 $A$ 渐近独立。令 $v_0=1$、$v_{j+1}=(1-\theta+v_j^2)/2$，则对整数 $h\ge1$ 有
+$$
+ \Pr(M_\theta\ge h)=\prod_{j=0}^{h-1}v_j .
+$$
+证明沿用固定 $h$ 的根截断。此时 $f$ 紧，超几何生存概率趋于 $(1-\theta)^f$（$0^0=1$），用普通树分叉递推和单脊乘积即得上式。$v_j$ 趋于 $1-\sqrt\theta<1$，故该式给出完整概率律。面积独立性由第 3 节的同一证明得出。当 $\theta=1$ 时，生存概率为 $2^{h+1-2^h}$，即[全树根保护数的极限](按深度选择的优势叶.md)。相应的平衡度分母有 $\varepsilon_n\sqrt n$ 尺度的过渡，与全体候选情形相同。
+
+[对应复算程序](verify_depth_ranks.py) 对小树穷举有无浅候选的精确概率，并核对单脊递推、有限森林归一化和连续极限常数。

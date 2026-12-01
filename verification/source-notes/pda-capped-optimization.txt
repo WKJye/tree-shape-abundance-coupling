@@ -1,0 +1,78 @@
+# PDA 单叶丰度受限时的最大平衡度
+
+在 $n$ 叶 PDA 满二叉树上允许丰度随整棵树改变，只规定每个叶的相对丰度至多为 $u_n$。写 $k=1/u_n$，允许非整数，假设 $1\le k\le n$、$k\to\infty$。叶之外自重为零。本文 $H(p)=-\sum_i p_i\ln p_i$ 使用自然对数，$L(p)=\sum p_i d_i$ 为平均叶深，则 $J(p)=H(p)/(L(p)\ln2)$。写 $J_*=\sup_{p_i\le1/k}J(p)$。把叶由浅到深排列，先对前 $\lfloor k\rfloor$ 片各赋 $1/k$，再将余量给下一片，得到 $q$。若 $k$ 为整数则没有余量；同深度中任意破同分均不改变深度均值。由交换深浅叶上的质量立得 $L(q)=L_{\min}=\min L(p)$。
+
+**定理。** 对任意上述确定的 $k=k_n$，
+$$
+ L_{\min}=\Theta_P(\sqrt k),\qquad
+ J_*L_{\min}\ln2=\ln k+O_P(1),\qquad
+ 0\le1-\frac{J(q)}{J_*}=O_P(1/\ln k).
+$$
+特别地 $J_*=\Theta_P(\log_2 k/\sqrt k)$。严格正权条件给出相同最优值和同样的渐近近优构造。这里 $\Theta_P$ 同时要求比值及其倒数紧，并未假设该比值趋于一个常数。
+
+## 1. 最小平均深度
+
+记 $F_h$ 为深度严格小于整数 $h$ 的已完成叶数。均匀树第 $d$ 层的平均叶数至多为 $2d$，来自 [PDA 层计数的显式公式](PDA叶生长测度的文献推论.md)。故 $\mathbb E F_h\le h^2$。若 $L_{\min}\le x\sqrt k$，按 $q$ 抽叶时至少一半质量在深度至多 $2x\sqrt k$ 的叶上，各叶至多 $1/k$，故其中至少有 $k/2$ 片。Markov 不等式给
+$$
+ \Pr(L_{\min}\le x\sqrt k)\le 2(2x\sqrt k+1)^2/k.
+$$
+这给出 $\sqrt k/L_{\min}$ 紧。对上尾，若 $k/n$ 有正下界，则树高为 $O_P(\sqrt n)$，足以控制 $L_{\min}/\sqrt k$。若 $k=o(n)$，下一节给出严格正且有限的极限。对一般序列，按 $k/n\in[0,1]$ 取收敛子序列即涵盖所有情形。
+
+## 2. 稀疏与稠密两种极限的标度
+
+当 $k=o(n)$ 时，取 $b=\sqrt k$。高 $Tb=o(\sqrt n)$ 的固定倍数根邻域与 Kesten 单脊树的截断律总变差趋零，证明见[候选叶增长时的截断计数](候选叶增长时的最浅优势叶.md)。在单脊树第 $j$ 层，除脊以外的点数 $Y_j$ 满足
+$$
+ Y_0=0,\qquad Y_{j+1}=1+2\,{\rm Bin}(Y_j,1/2)\quad\text{（给定 }Y_j\text{）}.
+$$
+每个普通点的子代数取 0 或 2，均值和方差均为 1；脊点每代提供一个额外的普通点。因此它是每代移民数恒为 1 的临界 Galton–Watson 过程。Wei–Winnicki 函数极限定理给出 $(Y_{\lfloor bt\rfloor}/b)_t\Rightarrow(X_t)_t$，其中
+$$
+ dX_t=dt+\sqrt{X_t}\,dB_t,\quad X_0=0,\qquad
+ (X_t)_t\ \overset d=\ \bigg(\frac14\sum_{j=1}^4 B_j(t)^2\bigg)_t .
+$$
+这里 $B_1,\ldots,B_4$ 独立且为标准布朗运动。最后的系数可对平方和用 Itô 公式核对。非整数 $b$ 可用 $\lfloor b\rfloor/b\to1$ 替换，极限连续。[Wei 与 Winnicki (1989)，定理 2.1](https://doi.org/10.1016/0304-4149(89)90092-6) · [另一份证明，定理 1.1](https://arxiv.org/pdf/2103.07878#page=3)
+
+令 $Z_j=1+Y_j$ 为该层总节点数，其中有 $Z_j-Z_{j+1}/2$ 片叶，因而
+$$
+ F_h=\tfrac12\sum_{j<h}Z_j+\tfrac12(1-Z_h).
+$$
+离散求和给出任一有限时间区间的函数极限
+$$
+ F_{\lfloor bt\rfloor}/k\Rightarrow V(t)=\frac18\int_0^t\sum_{j=1}^4 B_j(s)^2\,ds .
+$$
+对有限树浅叶填充 $q$，在深度 $\ge h$ 的质量恰好为 $(1-F_h/k)_+$，故 $L_{\min}=\sum_{h\ge1}(1-F_h/k)_+$。有限时间积分因此收敛。超出 $Tb$ 的和在 $F_{\lfloor Tb\rfloor}\ge k$ 时消失，而 $V(T)\overset d=T^2 V(1)$ 且 $V(1)>0$ 几乎必然；由 Portmanteau 上界，截断失效概率可随 $T\to\infty$ 任意压低。$V$ 单调且几乎必然超过 1，故
+$$
+ L_{\min}/\sqrt k\Rightarrow
+ G=\int_0^\infty(1-V(t))_+dt,\qquad 0<G<\infty\quad\text{几乎必然}.
+$$
+
+若 $k/n\to\alpha\in(0,1]$，改用全树的归一化叶深曲线。对标准布朗游程 $e$，给定 $e$ 后用 $Q_e(v)$ 表示 $\sqrt8 e(U)$ 的分位数函数，其中 $U$ 为均匀点。由浅到深填充等价于在经验深度分布上积分最下方的 $k/n$ 部分。归一化叶深曲线在共同表示下与 $\sqrt8e$ 一致逼近，因此其经验分布在一阶 Wasserstein 距离下收敛到给定该游程时的高度分布（用同一个均匀参数耦合）。一维 Wasserstein 距离等于两分位数函数差的绝对值积分；也可直接比较逐叶排序前后的最大坐标误差。由支持高度有界及 $\alpha>0$，得
+$$
+ L_{\min}/\sqrt k\Rightarrow
+ G_\alpha=\alpha^{-3/2}\int_0^\alpha Q_e(v)\,dv .
+$$
+$G_\alpha>0$ 几乎必然，因为游程在 $(0,1)$ 为正。配合下一节，这两种极限也分别给出 $\sqrt k J_*/\log_2 k$ 的分布 $1/G$ 和 $1/G_\alpha$。另文用离散方法推导并讨论各阶矩。[PDA 浅叶最优值的极限分布](PDA浅叶最优值的极限分布.md)
+
+## 3. 同时控制所有丰度的熵
+
+在每一棵树上定义 $Z=\sum_i \exp(-d_i/\sqrt k)$。熵变分不等式给出 $H(p)\le L(p)/\sqrt k+\ln Z$，证明只需将 $p$ 对归一化参考分布 $\exp(-d_i/\sqrt k)/Z$ 的相对熵写成非负。层计数估计给
+$$
+ \mathbb EZ\le 2\sum_{d\ge1} d e^{-d/\sqrt k}
+ =\frac{2e^{-1/\sqrt k}}{(1-e^{-1/\sqrt k})^2}\le C k .
+$$
+因此 $(\ln (Z/k))_+=O_P(1)$。对允许的所有 $p$ 同时有
+$$
+ \frac{L_{\min}H(p)}{L(p)}
+ \le \frac{L_{\min}}{\sqrt k}+\max(0,\ln Z)
+ \le \ln k+O_P(1).
+$$
+取 $p=q$ 给出下界。写 $f=k-\lfloor k\rfloor$，则 $H(q)=\ln k-f\ln(f)/k$，在 $f=0$ 时将末项置零。故下界至少为 $\ln k$。两边合并得定理，且对于稀疏与稠密两种极限尺度均适用。若要求每个叶的权重严格为正，可用 $q'=(1-n^{-2})q+n^{-2}\mathbf1/n$；各项仍不超过上限，$H(q')\ge H(q)$，$L(q')\le L_{\min}+1/n$。替换后仍具有相同的相对误差阶和极限。
+
+## 4. 有限树上的精确最优者
+
+对给定的树，令 $\Phi(t)=\max_{0\le p_i\le1/k,\,\sum p_i=1}\{H(p)-tL(p)\}$。$\Phi(0)=\ln n>0$。因 $L\ge1$，$\Phi$ 连续且严格下降。Kraft 等式 $\sum_i 2^{-d_i}=1$ 与相对熵非负给出 $\Phi(\ln 2)\le0$。故唯一零点 $t_*$ 满足 $J_*=t_*/\ln2$。这是有限树上的精确解，与前述浅叶近似分别有各自的用途。
+
+若 $k<n$，熵严格凹，任何零坐标从正坐标接收一小份质量时，其熵增量的首项为 $-\delta\ln\delta$，因此唯一最优向量在所有坐标上严格为正。带上限的拉格朗日条件给
+$$
+ p_i^*=\min(1/k,\ c\,e^{-t_*d_i}),\qquad \sum_i p_i^*=1.
+$$
+反过来，此表达式满足凹目标的最优性条件。给定 $t$，可由归一化方程求 $c$ 再求 $\Phi(t)$，最后在 $[0,\ln2]$ 上求唯一零点。$k=n$ 时可行集仅有均匀向量，同样是严格正权。这也证明严格正权与允许零权的最大值相同。[有限树上的独立数值与枚举复核](verify_cap.py)

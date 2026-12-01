@@ -1,0 +1,137 @@
+\section{Depth tilts on a uniform tree}
+Two distinct scales occur already for exponential weights. A tilt in
+$d/\sqrt n$ acts on a continuum of depths. A fixed tilt per edge probes
+the root or the last few generations.
+
+\begin{proposition}[Tilts at the continuum scale]
+Conditionally on the tree let the marks $W_i\in[c,C]$, $0<c<C<\infty$,
+be independent with $\E(W_i\mid T)=u(x_i)$,
+$\E(W_i\log W_i\mid T)=v(x_i)$ continuous in $x_i=d_i/\sqrt n$.
+Give leaf $i$ mass proportional to $W_i e^{\beta x_i}$. Define, with
+integrals over $t\in[0,1]$ and $X=X(t)$,
+\[
+ Z_\beta=\int u(X)e^{\beta X},\quad
+ m_\beta=\frac{\int X u(X)e^{\beta X}}{Z_\beta},\quad
+ D_\beta=\beta m_\beta+\frac{\int v(X)e^{\beta X}}{Z_\beta}-\log Z_\beta .
+\]
+Jointly with the contour limit, uniformly over compact $\beta$ intervals,
+\[
+ (L/\sqrt n,\ \log n-S,\ \sqrt n J/\log_2 n)
+ \Rightarrow(m_\beta,D_\beta,m_\beta^{-1}).
+\]
+The limiting law of the sampled leaf's position in plane leaf order
+has density $u(X(t))e^{\beta X(t)}/Z_\beta$ given $X$.
+\end{proposition}
+\begin{proof}
+On the event $\max x_i\le R$, the conditional variance of the normalized
+sum of $W_i e^{\beta x_i}$ times a fixed bounded test function of
+leaf position is $O(1/n)$. The same holds with $W_i$ replaced by
+$x_iW_i$ or $W_i\log W_i$. Uniform Lipschitz bounds in $\beta$, a finite
+grid and a finite net of bounded Lipschitz position tests give uniform
+convergence to the conditional means in probability. The contour limit
+and Riemann sums give the asserted integrals after $R\to\infty$.
+Expanding $-\sum p_i\log p_i$ yields the deficit $D_\beta$.
+Writing $m_n=L/\sqrt n$, the same-tree correction satisfies
+\[
+ \log n\big(\sqrt n J/\log_2 n-1/m_n\big)
+    =-(\log n-S)/m_n\ \Rightarrow\ -D_\beta/m_\beta .
+\]
+Uniform integrability of every fixed power follows from
+$m_n\ge(c/C)e^{-|\beta|M_n}\bar d_n/\sqrt n$, the sub-Gaussian height
+bound \cite{width} and the uniform reciprocal-depth moment bound.
+Differentiation under the integral gives $m_\beta'$ equal to the
+strictly positive variance of $X$ under the limiting density.
+\end{proof}
+
+Now take $p_i=z^{d_i}/\sum z^{d_j}$ with fixed $0<z<1$. By the fixed
+root truncation in Lemma~\ref{lem:root} the layer counts converge to the
+Kesten-tree counts $N_j^*$. The bound $\E N_{n,j}\le2j$ makes
+$\sum_{j>r}(1+j)N_{n,j}z^j$ negligible in mean uniformly in $n$.
+Thus $Z,L,S$ converge jointly to $P_*,zP_*'/P_*,
+\log P_*-(\log z)zP_*'/P_*$ where $P_*=\sum_{j\ge1}N_j^*z^j$.
+The limiting score is positive and is one precisely for $z=1/2$,
+by Kraft's identity on the spine tree (a fair path follows the infinite
+spine forever with probability zero). At $z=1$ one obtains the
+reciprocal-area law with scaling $\sqrt n/\log_2 n$ instead.
+
+\begin{theorem}[Terminal window at fixed deep tilt]\label{th:top}
+Let $z>1$ and $H_n=\max d_i$. There is a sequence of nonnegative integer
+counts $(N_0,N_1,\ldots)$ independent of $M$ such that, with
+\[
+ U=\sum_{j\ge0}N_j z^{-j},\quad V=\sum_{j\ge0}jN_jz^{-j},\quad
+ S_*=\log U+(\log z)V/U,
+\]
+one has
+\[
+ (H_n/\sqrt n,H_n-L,S,\sqrt n J)\Rightarrow
+       (M,V/U,S_*,S_* /(M\log2)).
+\]
+All fixed positive and negative score moments at this scale converge.
+For $P(y)=\E y^{N_0/2}$ let $G_0=x_0$ and $G_j=x_j+G_{j-1}^2/4$.
+The window probability generating function is
+\[
+ \E\prod_{j=0}^r x_j^{N_j}
+ = P\big(G_r(x_0,\ldots,x_r)^2\big)
+   -P\big(G_r(0,x_1,\ldots,x_r)^2\big).
+\]
+\end{theorem}
+\begin{proof}
+Write $N_{n,j}$ for the finite counts $j$ levels from the top. First,
+$\sup_n\E\sum_{j=0}^r N_{n,j}\le C(r+1)^3$.
+Indeed choose $m\asymp(r+1)^2$ so that a positive fixed fraction of
+$m$-leaf trees exceed height $r$ by the CRT height limit. Graft such
+a tree at any leaf of the window. From the leftmost deepest leaf of the
+output, its unique ancestor with exactly $m$ descendant leaves identifies
+the graft. The injection and $C_j\asymp4^j/(j+1)^{3/2}$ prove the bound.
+
+Put $K_n=N_{n,0}/2$, the number of deepest sibling pairs. The marginal
+limiting count and its Abel equation were obtained by Bodini et al.\
+\cite{deepest}; Kesten and Pittel studied joint height and last-generation
+local limits \cite{kp}. Here is a direct independence argument.
+In R\'emy growth one inserts a new parent above a uniform vertex and adds
+a new leaf. There are $n+1$ marked preimages for each output shape.
+The chance of changing $K_n$ is bounded by the proportion of vertices on
+ancestral paths to leaves in the last two layers, which tends to zero by
+the preceding estimate and $H_n=O_P(\sqrt n)$. For fixed $k$, shifts
+$n\mapsto n+k$ therefore preserve subsequential joint laws.
+Growing $k$ distinct top leaves by one cherry is a bijection to trees
+with $k$ deepest pairs. It gives
+$\E\binom{2K_n}k\le4^k$ and, for a subsequential joint law $(M,K)$ and
+every nonnegative bounded continuous $g$, the coefficients
+$a_k=\E[g(M)\ind_{\{K=k\}}]$ satisfy
+$a_k=4^{-k}\sum_j\binom{2j}k a_j$. Indeed the Catalan ratio for the
+growth step tends to $4^{-k}$, the height moves by one, and the next
+factorial moment ensures uniform integrability.
+For $G(s)=\sum a_j s^j$ this reads $G(f(s))=G(1)+G(s)$,
+$f(s)=(1+s/4)^2$. If $r_j=f^{\circ j}(0)$ and
+$\delta_j=r_{j+1}-r_j$, then $r_j\uparrow4$ and
+$\delta_{j+1}/\delta_j\to1$. On $[r_j,r_{j+1}]$ the secant slope of
+$G$ from $r_j$ to $f^{\circ j}(s)$ lies between the neighboring whole
+interval slopes by convexity. Thus for $0\le s\le1$,
+$G(s)/G(1)=\lim_j(f^{\circ j}(s)-r_j)/\delta_j$ when $G(1)>0$.
+The right side is independent of $g$. This identifies $P$, proves
+independence of $K$ and $M$, and gives convergence of the full sequence.
+
+Cut the tree $r$ levels below its top. A forest of bounded height and
+$s$ internal vertices can be grafted back onto the $2m$ top leaves of
+the cut tree provided at least one component reaches height $r$. For any
+fixed such forest the probability tends to $4^{-s}\PP(K=m)$, since the
+cut tree has $n-s$ leaves. Joint tests of height acquire the independent
+factor $\E g(M)$. The number of graft sites is at most the total terminal
+window count, so the graft-site count is tight. Summing these finite
+forest limits, with a factor $1/4$ per internal vertex, gives $G_r$ for
+one root; subtracting the forest that misses the top gives the stated
+difference. This proves joint convergence of every finite window.
+The expectation of each count is $O((1+j)^3)$, giving uniformly
+negligible tails for $U,V$. The finite identities
+$H_n-L=V_n/U_n$ and $S=\log U_n+(\log z)V_n/U_n$ finish the proof.
+For moments use $S\ge\log2$ and
+$e^{S/2}\le U_n(\sqrt z)/\sqrt{U_n(z)}$ by Jensen. Since $L\ge\bar d_n$
+by covariance of depth and its increasing tilt, the height and width
+bounds supply the required uniform integrability.
+\end{proof}
+For $z_n\to\infty$ the same tail estimate makes $H_n-L=o_P(1)$ and
+$S-\log(2K_n)=o_P(1)$, so $H_n J-\log_2(2K_n)\to0$ in probability.
+At fixed $z=2$ the finite-window iteration in the repository gives an
+illustration of the mean of the limit. Its endpoint evaluations use
+floating-point arithmetic.

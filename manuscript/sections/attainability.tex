@@ -1,0 +1,91 @@
+\section{All attainable entropy and depth laws}
+Put $X_n(i/n)=d_i/\sqrt n$ in plane leaf order, interpolate linearly and
+extend constantly to the first interval. For $X=\sqrt8\,e$ with $e$ a
+standard Brownian excursion of duration one, put
+$M=\max X$, $A=\int_0^1X$, $\lambda=X_\#\Leb$. The contour invariance
+principle for the critical Galton--Watson tree with offspring $0,2$ equally
+likely gives $X_n\Rightarrow X$ in $C[0,1]$ \cite{aldous}. Indeed the tree
+has $2n-1$ vertices, variance-one offspring, and the contour divided by
+$\sqrt{2n-1}$ converges to $2e$. Before the $i$th leaf the difference
+between the numbers of visited internal vertices and completed leaves is
+the size of the depth-first stack, up to one, and is at most the height
+plus one. The normalized contour time of the first visit to this leaf
+differs from $i/n$ by $O((1+\max d_i)/n)=o_P(1)$. The empirical uniform
+height law $\lambda_n=n^{-1}\sum\delta_{d_i/\sqrt n}$ and maximum $M_n$
+thus converge jointly to $\lambda,M$. The support of $\lambda$ is
+$[0,M]$ almost surely, by continuity and the intermediate value theorem.
+
+\begin{theorem}[PDA attainable laws]\label{th:pda}
+Let $\eta_n=\sum p_i\delta_{d_i/\sqrt n}$. The possible subsequential
+laws of $(X_n,\eta_n,h)$ are exactly all couplings $(X,\eta,H)$ with
+$\eta\in\mathcal P([0,M])$ and $0\le H\le1$. Every such law is attained
+along the full sequence, even with $\max p_i\to0$. The joint limit of
+$L/\sqrt n$ is $Z=\int x\,d\eta$. If $Z>0$ almost surely,
+$\sqrt n J/\log_2 n\Rightarrow H/Z$.
+For a deterministic cap $p_i\le u_n$, $1/n\le u_n\le1$, there are the
+following exact replacements for the constraints:
+\begin{enumerate}
+\item if $n u_n\to C<\infty$, $\eta\le C\lambda$ and $H=1$;
+\item if $n u_n\to\infty$ and $-\log u_n/\log n\to\gamma$, then
+$\gamma\le H\le1$, with the same height support.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Tightness and necessity follow from $\eta_n\le n u_n\lambda_n$,
+$-\log u_n\le S\le\log n$ and common support $[0,M_n]$.
+In a representation with uniform curve convergence the supports are
+uniformly bounded, so the mean converges as well.
+Let $Q_n$ be the ordered empirical-height quantile and $Q$ the quantile of
+$\lambda$. The latter is continuous since the support has no gaps.
+At interior ranks, comparison at continuity points of the distribution
+on either side of the target height gives quantile convergence. Endpoint
+convergence follows from curve convergence. Monotonicity gives
+$\|Q_n-Q\|_\infty\to0$ in this representation. Push $\eta$ back by the
+leftmost inverse of $Q$ to a rank law $\nu$. Split ranks into $b$ equal
+bins and select $k$ distinct leaves in each bin; divide $\nu(B)$ equally
+among the $k$ leaves there. The movement in rank is at most $1/b$, and
+the entropy is $S((\nu(B))_B)+\log k$.
+Without a cap choose $b=\lfloor\log(n+1)\rfloor$, $m=\lfloor n/b\rfloor$,
+and $k=\min(m,\max(\lceil\log n\rceil,\lfloor m^H\rfloor))$.
+Then $k\to\infty$, $\log k/\log n-H\to0$ uniformly in $H$, and
+$\log b=o(\log n)$. Mixing in $1/n$ of the uniform law gives positive
+masses with the same limits by the entropy bound for a binary mixture.
+Disintegration given the finite tree produces an admissible finite-sample
+assignment; coupling to $X$ in the proof does not grant the procedure an
+additional observation.
+If $nu_n\to\infty$, reduce $b$ to at most $\lfloor\sqrt{nu_n}\rfloor$
+and impose $k\ge\lceil1/u_n\rceil$. Now $m u_n\to\infty$ and we achieve
+every $H\ge\gamma$. If $1<C<\infty$, write $\eta=g\lambda$, $0\le g\le C$.
+Assign rank cell $i$ the mass $\int_{(i-1)/n}^{i/n}g(Q(t))dt$.
+A measurable density is obtained by refining dyadic partitions.
+If $nu_n<C$, mixing in $(C-nu_n)/(C-1)$ of the uniform law enforces the
+actual cap. A further vanishing uniform mixture ensures positivity.
+For $C=1$ uniform weights suffice.
+\end{proof}
+In particular the normalized mean height $L/\max d_i$ and $h$ fill the
+unit square. For finite $C$, $Z$ ranges between $C\int_0^{1/C}Q$ and
+$C\int_{1-1/C}^1Q$, by filling rank cells from the respective ends.
+For $0<g<1$ concentrate $1-n^{-2}$ of the mass uniformly on
+$\lfloor n^g\rfloor$ leaves. A uniform subset yields $A$ by the conditional
+sampling variance bound. The deepest and shallowest subsets instead yield
+$M$ and zero, by quantile convergence. Randomly permuting the labels
+keeps both marginal laws identical in these three examples.
+
+Moment transfer requires more control. If mass at least $b>0$ lies on
+leaves of mass at most $K/n$, the maximum layer width $W_n$ gives
+$L\ge\sum_{j\ge0}(b-jKW_n/n)_+\ge nb^2/(2KW_n)$.
+The sub-Gaussian width bound \cite{width} gives convergence of all
+inverse moments under joint weak convergence. Conversely, assign mass
+$1-n^{-2}$ to $\lceil\log n\rceil$ uniform leaves, except with probability
+$1/\log(n+1)$ when the shallowest such leaves are used. The weak limit of
+$\sqrt n/L$ remains $1/A$. The $k$th shallowest leaf has depth at most
+$\log_2 n+k-1$ by iterated pruning of a shallowest leaf followed by
+suppression of its parent. The rare event makes every positive moment of
+$\sqrt n/L$ diverge.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.94\textwidth]{figures/attainable-regions.pdf}
+\caption{Attainable first-order entropy fractions without a cap. The
+horizontal scales differ. The Yule upper boundary is $s(x)$ in
+Theorem~\ref{th:yule-law}.}
+\end{figure}

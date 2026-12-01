@@ -1,0 +1,200 @@
+# Yule 树上按叶深赋权的两处相变
+
+从一片叶开始，每步等概率选择一片叶二分，停在 $n\ge2$ 片叶。内部自重为零。对同一棵随机树，给叶 $i$（深度 $d_i$）分配丰度
+$$
+p_i(z)=\frac{z^{d_i}}{Z_n(z)},\qquad Z_n(z)=\sum_{i=1}^n z^{d_i},\qquad z>0.
+$$
+因此 $z<1$ 偏向浅叶，$z>1$ 偏向深叶。给定树以后各丰度已确定。本模型保留 Yule 树本身的概率，不按 $Z_n(z)$ 再次加权抽树。
+
+**文献依据。** Chauvin、Klein、Marckert 与 Rouault 的长版论文第 5 节式 (62) 给出标记叶的条件概率 $2^{-d_i}$。结合式 (63)、(67) 的概率倾斜，条件权重变为一般的 $z^{d_i}/Z_n(z)$，树本身的边际分布也随之改变。本文使用他们正式发表版本的深度剖面定理，在原 Yule 树分布下求 $J^1$ 的联合极限。外叶数为 $n$ 时，对应论文的 $n-1$ 个内部键。等权特例与 E05 的 QuickSort 极限一致。[长版 §5](https://arxiv.org/pdf/math/0410211#page=18) · [正式版，式 (5)、(7) 及定理 2.2–2.6](https://chauvin.perso.math.cnrs.fr/embeddingejp.pdf) · [E05 等权 Yule 定理](../E05/Yule树的二阶分布.md)
+
+令 $\beta=\ln z$，$\ell=\ln n$，$G_n(\beta)=\ln Z_n(e^\beta)$。设 $L_n=\sum p_i d_i$，$H_n=-\sum p_i\ln p_i$ 使用自然对数，$J_n=H_n/(L_n\ln2)$。最后一个恒等式由层层分叉的熵相加得到。在任何具体树上，
+$$
+L_n=G_n',\qquad V_n:=\sum_i p_i(d_i-L_n)^2=G_n'',\qquad H_n=G_n-\beta L_n. \tag{1}
+$$
+
+## 一、全参数的一阶联合极限
+
+令 $z_-<z_+$ 为 $2z\ln z-2z+1=0$ 的两根，约 $0.186682$ 和 $2.155535$。记 $c_\pm=2z_\pm$。定义连续可微函数
+$$
+ f(\beta)=
+ \begin{cases}
+ c_-\beta,&e^\beta\le z_-,\\
+ 2e^\beta-1,&z_-<e^\beta<z_+,\\
+ c_+\beta,&e^\beta\ge z_+
+ \end{cases}
+ \quad\text{及}\quad a(\beta)=f'(\beta).
+$$
+在同一 Yule 生长过程上，几乎必然对一切固定 $z>0$ 有
+$$
+\left(\frac{G_n}{\ell},\frac{L_n}{\ell},\frac{H_n}{\ell},J_n\right)
+ \longrightarrow
+ \left(f,\ a,\ f-\beta a,\ j(z)\right),
+\quad
+j(z)=
+\begin{cases}
+[1-1/(2z)-\ln z]/\ln2,&z_-<z<z_+,\\
+0,&0<z\le z_-\ \text{或}\ z\ge z_+.
+\end{cases} \tag{2}
+$$
+$z=1$ 恢复等权极限 $1/(2\ln2)$。$z=1/2$ 在任何有限满二叉树上都给出 $J_n=1$，因为 Kraft 等式给出 $Z_n(1/2)=1$，从而 $p_i=2^{-d_i}$。两端相变处及区外，$H_n=o(\ln n)$、$L_n\sim c_\pm\ln n$。在两个临界倍率本身，后续推导给出 $H_n$ 的平方根对数增长率与 $J_n$ 的首个非零极限。区外的更细尺度仍需另行研究。[两个临界点的二阶定理](Yule临界深度倍率的平衡度.md)
+
+**证明。** 深度为 $d$ 的叶被分裂时 $Z_n$ 增加 $(2z-1)z^d$。条件期望乘子为 $1+(2z-1)/n$。因此
+$$
+ C_n(z)=E Z_n(z)=\frac{\Gamma(n-1+2z)}{\Gamma(2z)\Gamma(n)},\qquad
+ W_n(z)=Z_n(z)/C_n(z)
+$$
+其中 $C_n$ 是确定的归一化因子，$W_n$ 为均值一的鞅。剖面鞅定理给出内区固定 $z$ 处 $W_n(z)\to W(z)>0$ 几乎必然。由 Stirling 公式得 $G_n/\ell\to 2z-1$。在同一概率一事件上，可对可数稠密参数先用此式，以及已知的最浅、最深叶强律 $d_{\min}/\ell\to c_-$、$d_{\max}/\ell\to c_+$。因 $G_n'/\ell$ 被这两个极值夹住，在每个有界 $\beta$ 区间函数族一致等度连续，从稠密集扩张到整个内区及其端点。[正式版式 (5)、(8)、(14) 与定理 2.2、2.4](https://chauvin.perso.math.cnrs.fr/embeddingejp.pdf)
+
+当 $\beta>\ln z_+$，取 $b=\ln z_+$，有 $\beta d_{\max}\le G_n(\beta)\le G_n(b)+(\beta-b)d_{\max}$。因 $f(b)=bc_+$，上下界同趋 $c_+\beta$（均除以 $\ell$）。当 $\beta<\ln z_-$，同理用最浅叶及 $b=\ln z_-$，得 $c_-\beta$。现在用凸性，对 $h>0$，
+$$
+\frac{G_n(\beta)-G_n(\beta-h)}{h\ell}
+ \le \frac{L_n}{\ell}\le
+\frac{G_n(\beta+h)-G_n(\beta)}{h\ell}.
+$$
+先令 $n\to\infty$ 再令 $h\downarrow0$。根方程恰使两段函数在每一接点的导数一致，故连临界参数也有 $L_n/\ell\to f'(\beta)$。代入 (1) 得证。
+
+**叶深逆矩。** 对每个 $r>0$，$E[(\ell/L_n)^r]\to a(\beta)^{-r}$。更一般地，Yule 树上的任意随机正丰度，不论如何依赖树形，均有 $\sup_n E[(\ell/L_n)^r]<\infty$。取 $u=1/4$，当 $d_{\min}\le\ell/4$ 时有 $Z_n(u)\ge u^{\ell/4}$。用上述 $C_n$ 的闭式得概率为 $O(n^{-1/2+(\ln4)/4})$。好事件上 $\ell/L_n\le4$，坏事件上 $\ell/L_n\le\ell$，后者任意固定次幂乘该概率仍趋零。因而任意阶都一致可积，结合 (2) 得到逆矩收敛。注意这里取的是平均叶深的倒数，$\ell J_n/(H_n/\ln2)=\ell/L_n$。式 (2) 的 $J_n$ 部分还因 $0<J_n\le1$ 而有各正阶矩收敛。
+
+## 二、内区的联合二阶律
+
+对固定 $z\in(z_-,z_+)$ 记 $q=2z-1$、$a=2z$、$\beta=\ln z$，并定义同一棵无限生长树决定的随机量
+$$
+ b(z)=\ln W(z)-\ln\Gamma(2z),\qquad v(z)=z b'(z).
+$$
+在自然的生长耦合上，下列四项在同一个概率一事件上收敛：
+$$
+\begin{aligned}
+ G_n-q\ell&\longrightarrow b,\\
+ L_n-a\ell&\longrightarrow v,\\
+ H_n-(q-\beta a)\ell&\longrightarrow b-\beta v,\\
+ \ell[J_n-j(z)]&\longrightarrow
+ K(z)=\frac{b/a-q v/a^2}{\ln2}.
+\end{aligned} \tag{3}
+$$
+最后的极限在内区除 $z=1/2$ 外都为非退化随机变量。在 $z=1$，$W(1)=1$，$W'(1)$ 为中心化的 QuickSort 极限 $Q$，故 $K(1)=(1-\gamma)/(2\ln2)-Q/(4\ln2)$，与本项目 E05 独立算出的常数项及符号相同。[正式版推论 2.7](https://chauvin.perso.math.cnrs.fr/embeddingejp.pdf#page=9)
+
+**证明。** 内区每个固定 $z$ 有复邻域，$W_n$ 在其紧子集上几乎必然一致收敛到解析函数。由于 $W(z)>0$，可在其充分小的邻域取连续对数并用 Cauchy 公式逐阶取导数。Gamma 比值的局部一致渐近（含导数）给 $G_n=q\ell+b+o(1)$，关于 $\beta$ 的一阶导数给第二式。将这两式代入 (1) 与 $J_n=(G_n/L_n-\beta)/\ln2$ 得第三、四式。[正式版定理 2.2、2.6](https://chauvin.perso.math.cnrs.fr/embeddingejp.pdf#page=6)
+
+为证明非退化，令 $S=\ln W-(q/2)W'/W$，它与 $a\ln2\,K$ 仅差一项确定常数。根分叉递推给
+$$
+ W=z\{U^qW_1+(1-U)^qW_2\},
+ \qquad w=\frac{U^qW_1}{U^qW_1+(1-U)^qW_2},
+$$
+其中 $U$ 均匀分布于 $(0,1)$，与两棵独立子树上的鞅函数独立。取对数、求导再消项，得到
+$$
+ S=w S_1+(1-w)S_2+\ln z-\frac{q}{2z}
+       -w\ln w-(1-w)\ln(1-w).
+$$
+若 $S$ 几乎处处常数，$S_1,S_2$ 为同一常数，右侧的二元熵便必须恒定。条件于 $W_1,W_2>0$，$q\ne0$ 时连续变量 $w$ 的支撑是整个 $(0,1)$，矛盾。$q=0$ 恰在 $z=1/2$，此时 $J_n\equiv1$。[正式版式 (30)、(35)](https://chauvin.perso.math.cnrs.fr/embeddingejp.pdf#page=7)
+
+**给定树后抽到的丰度加权叶。** 按 $p_i(z)$ 抽一片叶，记深度为 $D_n$。在固定内区参数，几乎每个生长实现都满足条件分布
+$$
+ \mathcal L\!\left(\left.\frac{D_n-2z\ell}{\sqrt{2z\ell}}\,\right|T_n\right)
+   \Rightarrow N(0,1).
+$$
+事实上，条件矩母函数是 $Z_n(ze^s)/Z_n(z)$。取 $s=t/\sqrt{2z\ell}$，其对数减去 $2z\ell s$ 后，主项为 $2z\ell(e^s-1-s)\to t^2/2$，局部一致收敛的 $b$ 项之差趋零。它也可将中心 $2z\ell$ 换成 $L_n$。这一抽叶的波动是 $\sqrt{\ln n}$ 量级，而 (3) 中不同树的加权均深在确定中心附近只有 $O(1)$ 波动。
+
+## 三、恰好满分的权重及其邻域
+
+对每一棵树，由 (1) 直接微分得
+$$
+ \frac{d J_n}{d\beta}=-\frac{G_n(\beta)V_n(\beta)}{\ln2\,L_n(\beta)^2}.
+$$
+叶深不全同时，$V_n>0$，且 $G_n(\beta)$ 在 $\beta_0=-\ln2$ 由负变正。故有限树上 $J_n$ 随参数先增后降，唯一峰值就在 $z=1/2$。叶深全相同的完全树在任意参数均取 1。
+
+还有一个对接近该点的速度没有要求的结果。对任意确定序列 $z_n\to1/2$ 且 $z_n\ne1/2$，
+$$
+ \frac{1-J_n(z_n)}{[\ln(2z_n)]^2}\longrightarrow\frac{1}{2\ln2}
+ \qquad\text{几乎必然}. \tag{4}
+$$
+取 $\beta$ 在 $\beta_0$ 附近，因 $W(1/2)=1$，局部解析收敛允许在一个随机正半径内使用 (3) 的导数展开，得 $L_n/\ell=2e^\beta+o(1)$、$V_n/\ell=2e^\beta+o(1)$，余项局部一致。又 $G_n(\beta_0)=0$，由中值定理得 $G_n(\beta)/[(\beta-\beta_0)\ell]\to1$，只要 $\beta\to\beta_0$。因此从 $\beta_0$ 到 $\ln z_n$ 的整段上，$-J_n'(\beta)/(\beta-\beta_0)\to1/\ln2$ 一致成立（端点取延拓）。积分即为 (4)。
+
+## 四、任意依赖方式的全部首阶联合极限
+
+前面的深度指数赋权还给出了任意赋权的界。仍令 $x=L_n/\ln n$、$y=H_n/\ln n$（熵单位为 nat），定义
+$$
+ s(x)=x-1-x\ln(x/2),\qquad
+ \mathcal R_\gamma=\{(x,y):\,c_-\le x\le c_+,\quad\gamma\le y\le s(x)\}.
+$$
+在区间 $[c_-,c_+]$ 上，$s$ 在端点取 0，在 $x=2$ 取唯一最大值 1。文献的外叶深度剖面已有相同的指数 $1-\eta_2(x)=s(x)$。下述结果刻画这条曲线以下哪些**丰度熵与加权深度的组合**可以在同一棵树上实现。[正式版 §3，式 (48)–(49)](https://chauvin.perso.math.cnrs.fr/embeddingejp.pdf#page=11)
+
+**定理。** 给定确定的单叶丰度上限 $u_n\in[1/n,1]$，满足 $\ln(1/u_n)/\ln n\to\gamma\in[0,1]$。给定一棵 $n$ 叶 Yule 树，让赋权方法任意使用整棵树的信息。记 $\mathcal C_n(T_n)$ 为所有 $p_i>0$、$\sum p_i=1$、$\max p_i\le u_n$ 可得到的 $(x,y)$ 的闭包。则几乎必然
+$$
+ d_{\rm H}\big(\mathcal C_n(T_n),\mathcal R_\gamma\big)\longrightarrow0 .
+ \tag{5}
+$$
+$d_{\rm H}$ 是平面紧集的 Hausdorff 距离。由 $c_->0$，加入第三坐标 $J_n=y/(x\ln2)$ 后，同样收敛到 $\mathcal R_\gamma$ 上这张函数的图像。
+
+**必要性。** 深度极值强律使可行 $x$ 的所有极限位于 $[c_-,c_+]$。恒有 $y\ge-\ln u_n/\ln n$。对任意 $\beta$，相对熵 $D(p\Vert p(e^\beta))\ge0$ 给
+$$
+ H_n\le G_n(\beta)-\beta L_n .
+$$
+因 (2) 对所有 $\beta$ 在共同的概率一事件上成立，任何子序列极限 $(x,y)$ 满足 $y\le\inf_\beta(f(\beta)-\beta x)=s(x)$。在内区取 $\beta=\ln(x/2)$ 即达下确界，端点按连续性或直接代入得到。由于 $y\le1$、$x\le d_{\max}/\ell$，这些集合有共同的渐近有界性。
+
+**充分性。** 先取内部点 $c_-<x<c_+$ 且 $\gamma<y<s(x)$。当 $z=x/2$ 时，前述条件中心极限定理给出，深度落在 $[x\ell-\ell^{3/4},x\ell+\ell^{3/4}]$ 的叶集合 $B_n$，其 Gibbs 总质量几乎必然趋于 1。每片这样的叶满足 $z^{d_i}\le\exp(\beta x\ell+|\beta|\ell^{3/4})$，因而
+$$
+ \#B_n\ \ge\ p(z)(B_n)\,Z_n(z)\exp[-\beta x\ell-|\beta|\ell^{3/4}]
+       \ =\ n^{s(x)+o(1)} .
+$$
+右边的含义是计数的对数下极限至少为 $s(x)$。最终可以选 $k_n=\lceil n^y\rceil$ 片这样的叶，将质量均匀分给它们。每叶份额 $1/k_n\le u_n$ 对充分大 $n$ 成立，平均深度除以 $\ell$ 趋于 $x$，熵 $\ln k_n$ 除以 $\ell$ 趋于 $y$。为保证其余叶也严格正，再将该分布与均匀分布按 $1-1/n,1/n$ 混合。上限仍满足。标准的混合熵上下界将改变量的绝对值控制在 $\ell/n+h(1/n)$ 以内，其中 $h$ 是二元自然熵；深度改变量至多为 $d_{\max}/n$。
+
+对 $\gamma<1$，只须在内部点的一个可数稠密集同时使用上述论证。内部点的闭包是整个 $\mathcal R_\gamma$，对紧集取任意有限精度的网即得到 (5) 的内侧逼近。前段的必要性与共同有界性给出外侧逼近。当 $\gamma=1$，$\mathcal R_\gamma=\{(2,1)\}$，均匀叶权始终可行，必要性已足以给出 (5)。证毕。
+
+**哪些概率律可实现。** 任何依赖赋权的 $(x,y,J_n)$ 的弱极限必支撑在上述图像上。反之，图像上每一个概率律都可由依赖赋权实现。允许辅助随机性时，先抽目标点，再在 $\mathcal C_n$ 中选取最近点，由 (5) 逼近即可，边界按上段的均匀混合保正。甚至当叶子有固定可辨的标号或次序时，树本身的随机性已足够。为见此，给定目标在 $\mathcal R_\gamma$ 上的律，固定一个经验分布收敛到它的点列 $r_1,r_2,\ldots$（从该律独立抽样取一个典型实现即可）。用根的较小子树叶数 $I_n$ 选目标 $r_{I_n}$。对 Yule 树，定向根的左侧叶数均匀于 $1,\ldots,n-1$，故 $I_n$ 在 $1,\ldots,\lfloor n/2\rfloor$ 上各点概率 $2/(n-1)$，若 $n$ 为偶数则中央点的概率为 $1/(n-1)$。该目标点的律因而趋于给定律。依赖当前树确定一个最接近目标的可行点，选取误差可小于其到 $\mathcal C_n$ 的距离加 $1/n$，按既定叶序打破平局即可。同一棵树既决定目标也约束可行点，而两者距离仍被 (5) 的同一个 Hausdorff 距离加 $1/n$ 控制。由此得到所要求的弱收敛。[Yule 根分裂递推](../E05/有限树的精确分布.md)
+
+例如即使施加强制弥散的上限 $u_n=1/\ln n$（从 $n\ge3$ 开始），仍有 $\gamma=0$。在 $x=1$ 处，$s(1)=\ln2$，所以极限平衡度可指定为 $[0,1]$ 上任意一个数，甚至任意一个概率律，同时保持 $L_n/\ln n\to1$ 依概率。若坚持 $u_n=n^{-\gamma}$，可行域上每点还必须满足 $y\ge\gamma$。这是对给定 Yule 拓扑分布和单位边长、仅叶带权全二叉模型的完整首阶分类。
+
+**丰度上限怎样约束可达到的分数。** 记 $x_\gamma^-\le2\le x_\gamma^+$ 为 $s(x)=\gamma$ 的两根，$\gamma=1$ 时二者均取 2。由 (5)，极限平衡度可取的区间，其下端为 $\gamma/(x_\gamma^+\ln2)$，上端为
+$$
+ \begin{cases}
+ 1,&0\le\gamma\le\ln2,\\
+ \gamma/(x_\gamma^-\ln2),&\ln2<\gamma\le1.
+ \end{cases}
+$$
+实际上对每个 $x$ 的最大 $y$ 是 $s(x)$，而 $(s(x)/x)'=(1-x)/x^2$ 且 $s(1)=\ln2$。对最小 $y$ 取 $\gamma$ 并选最深的可行 $x$ 即得下端。可行域连通，中间各值均实现。
+
+还可以区分有限树**恰好**满分与分数**趋于**满分。对任何给定的满二叉树，恒有 $L_n\ln2-H_n=D(p\Vert(2^{-d_i})_i)$。故有限树取 $J_n=1$ 的唯一赋权是 $p_i=2^{-d_i}$，其最大叶丰度为 $2^{-d_{\min}}$。在上限 $u_n=n^{-\gamma}$ 下，若 $\gamma<c_-\ln2$，几乎必然最终能直接取到满分；若 $\gamma>c_-\ln2$，几乎必然最终无法逐树取满分。不过直至 $\gamma=\ln2$ 仍能构造 $J_n\to1$ 的序列。例如 $\gamma=1/2$ 正好位于这两个门槛之间。临界值 $\gamma=c_-\ln2$ 处的有限树可行性需要最浅叶深的二阶行为。
+
+## 五、整份丰度加权叶深分布
+
+给定一棵树和一份丰度，按丰度抽一片叶时，所见缩放深度的条件分布是
+$$
+ \eta_n=\sum_{i=1}^n p_i\,\delta_{d_i/\ell}.
+$$
+同一平均深度可以来自集中在一个深度的叶，也可以来自浅叶与深叶的混合。保留 $\eta_n$ 能区分这两种情况。
+
+**定理。** 保留定理 (5) 的单叶上限及 $\gamma$，置 $I_\gamma=\{x\in[c_-,c_+]:s(x)\ge\gamma\}$。在概率测度的弱拓扑与实数通常拓扑的积空间中，可实现的 $(\eta_n,H_n/\ell)$ 的闭包几乎必然按 Hausdorff 距离收敛到紧集
+$$
+ \boxed{\quad
+ \mathcal M_\gamma=
+ \left\{(\eta,h):\ \eta\in\mathcal P(I_\gamma),\quad
+             \gamma\le h\le\int s(x)\,\eta(dx)\right\}.
+ \quad} \tag{6}
+$$
+其中可取有界 Lipschitz 距离度量弱收敛。全部深度最终几乎必然位于同一确定紧区间，故这里的弱收敛也给出所有固定阶的深度矩收敛。$s$ 严格凹，若已知 $\eta$ 不是点质量，熵的上界 $\int s\,d\eta$ 严格小于只知道均深时的 $s(\int x\,d\eta)$。
+
+**必要性。** 由两端深度强律，$\eta_n$ 的任何弱极限均支撑在 $[c_-,c_+]$。对 $x$ 在该区间内、$\delta>0$、$\beta=\ln(x/2)$，在深度区间 $|d_i/\ell-x|<\delta$ 的叶数 $N_n(x,\delta)$ 满足
+$$
+ N_n(x,\delta)\le Z_n(e^\beta)\exp[-\ell(\beta x-|\beta|\delta)].
+$$
+由 (2)，其对数除以 $\ell$ 的上极限至多为 $s(x)+|\beta|\delta$，约定 $\ln0=-\infty$。若 $s(x)<\gamma$，取 $\delta$ 使这个界严格小于 $\gamma$。该开区间上最多分配质量 $u_nN_n(x,\delta)\to0$，故任何弱极限也在其中取质量零。这证明了支撑限制。全局下界 $H_n/\ell\ge-\ln u_n/\ell$ 照旧成立。
+
+为求熵上界，将 $[c_-,c_+]$ 分为有限个宽至多 $\delta$ 的区间 $B$，在两端各向外延长 $\delta$，覆盖所有充分大的树的实际叶深。可使分割点避开所考察极限 $\eta$ 的原子。在每个桶中取 $x_B\in[c_-,c_+]$，使该桶到 $x_B$ 的最大距离不超过 $2\delta$。记 $M_{n,B}=\eta_n(B)$、$N_{n,B}$ 为相应叶数。按先选桶、再选桶内叶的熵分解，
+$$
+ H_n\le\ln(\#\text{桶})+\sum_{B:M_{n,B}>0}M_{n,B}\ln N_{n,B}.
+$$
+由于 $\sup_{x\in[c_-,c_+]}|\ln(x/2)|<\infty$，上面的叶数界对这个有限划分给出 $\ell^{-1}\ln N_{n,B}\le s(x_B)+O(\delta)+o(1)$。让 $n$ 沿子序列趋于无穷，$M_{n,B}\to\eta(B)$。利用 $s$ 在支撑上的一致连续性，令 $\delta\downarrow0$ 得 $h\le\int s\,d\eta$。
+
+**充分性。** 先取 $\gamma<1$ 及离散目标 $\eta=\sum_{j=1}^k\pi_j\delta_{x_j}$，其中 $\pi_j>0$、$\sum\pi_j=1$，不同的 $x_j$ 满足 $s(x_j)>\gamma$。对 $\gamma<h<\sum\pi_js(x_j)$，选取
+$$
+ y_j=\gamma+\lambda(s(x_j)-\gamma),\qquad
+ \lambda=\frac{h-\gamma}{\sum_j\pi_j s(x_j)-\gamma}\in(0,1).
+$$
+第 (5) 式证明中的下界保证，每个中心深度 $x_j\ell$ 附近半径 $\ell^{3/4}$ 的窗口最终都至少有 $\lceil n^{y_j}\rceil$ 片叶；这些窗口最终互不相交。在每个窗口选这么多叶，均分该窗口的质量 $\pi_j$。单叶丰度至多 $u_n$，因为 $y_j>\gamma$。深度分布趋于 $\eta$，叶熵是 $H(\pi)+\sum_j\pi_j\ln\lceil n^{y_j}\rceil$，除以 $\ell$ 后趋于 $h$。掺入 $1/n$ 比例的均匀分布使每片叶都严格正，沿用第四节的混合熵界，两种极限均不变。
+
+这些目标的闭包是 $\mathcal M_\gamma$。具体地，用 $x\mapsto(1-\varepsilon)x+2\varepsilon$ 将任一目标测度轻微移向 2；由 $s(2)=1$ 及凹性，所得支撑落在 $s>\gamma$ 的内部。再以有限支持测度弱逼近。因为 $s$ 连续，熵目标也能从每个可行开区间内部逼近，包括原本 $\int s\,d\eta=\gamma$ 的情形。只需在内部取可数稠密的有限支持目标（深度、概率及熵均可在其开约束内有理逼近）同时应用窗口下界，继而对紧集取有限网。支撑在固定紧区间上的概率测度空间弱紧，所以必要性与充分性一起给出 (6) 的 Hausdorff 收敛。$\gamma=1$ 时 $\mathcal M_1=\{(\delta_2,1)\}$，均匀赋权可行。
+
+**投影与随机律。** 均深及分数为 $\int x\,d\eta$ 与 $h/[\ln2\int x\,d\eta]$，在上述集合上都是连续函数。由 Jensen 不等式和点质量 $\eta=\delta_x$ 可见，(6) 在均深、熵上的投影恰为 (5)，因此单个分数的极限区间也完全一致。允许随机赋权时，$(\eta_n,H_n/\ell)$ 所有可能的弱极限律恰是支撑在 $\mathcal M_\gamma$ 上的概率律。必要性来自 (6)。充分性沿用第四节的构造：辅助随机目标可以逐树逼近；若只用可辨叶的随机树本身，则让较小根子树的大小选择目标点列中的一项，再用 (6) 选取最近的可行点。这里刻画的是加权深度分布；同一深度处不同叶的亲缘位置仍可不同。
+
+[有限树与条件鞅核验](verify_yule_gibbs.py) 直接对小树枚举，另由单棵树的节点分叉熵与叶深剖面分别计算分数。有限计算核对恒等式及归一化，渐近结论依赖以上证明。
