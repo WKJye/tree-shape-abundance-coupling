@@ -1,5 +1,7 @@
 # Coupling Leaf Abundance to Random Tree Shape: Attainable Laws and Changes of Scale
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727236.svg)](https://doi.org/10.5281/zenodo.24727236)
+
 ## Abstract
 
 For a full binary tree whose leaves carry a probability distribution, the universal balance index is leaf entropy in bits divided by weighted mean depth. We characterize the joint limits of entropy and the entire abundance-weighted depth distribution when the tree has the uniform or Yule law and abundances may depend on its shape. A uniform tree permits every measure on its limiting height interval at every entropy fraction. A Yule tree imposes a strict entropy envelope determined by its depth profile. A cap on individual abundance distinguishes these models further. On uniform trees, sparse sampling near the root produces an explicit hyperbolic-secant law and the optimal capped score has a Brownian functional limit. On Yule trees, exponential depth tilts at both critical parameters give a nonzero limit after scaling the score by the square root of the logarithm of the leaf count. We also describe the effects of branch inheritance, growth-biased sampling and concentration near the deepest leaves.
@@ -37,3 +39,5 @@ KJye Wang. *Coupling Leaf Abundance to Random Tree Shape: Attainable Laws and Ch
 ## Archive and rights
 
 GitHub maintains the report and its reproducible materials. Stable editions are archived on Zenodo. Cite the version DOI for the edition used. Substantive revisions use Zenodo’s new-version feature and receive a version DOI in the same series. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+
+Wang, KJye (2026). *Coupling Leaf Abundance to Random Tree Shape: Attainable Laws and Changes of Scale* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24727236) · [All versions](https://doi.org/10.5281/zenodo.24727235) · [Archived files](https://zenodo.org/records/24727236)

@@ -9,8 +9,9 @@ version: "0.1"
 date-released: "2026-12-02"
 repository-code: "https://github.com/WKJye/tree-shape-abundance-coupling"
 license-url: "https://github.com/WKJye/tree-shape-abundance-coupling/blob/main/LICENSE"
+doi: "10.5281/zenodo.24727236"
 preferred-citation:
-  type: report
+  type: unpublished
   title: "Coupling Leaf Abundance to Random Tree Shape: Attainable Laws and Changes of Scale"
   authors:
     - family-names: Wang
@@ -18,4 +19,7 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/tree-shape-abundance-coupling"
+  doi: "10.5281/zenodo.24727236"
+  url: "https://doi.org/10.5281/zenodo.24727236"
+  publisher:
+    name: Zenodo
